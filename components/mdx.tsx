@@ -1,7 +1,7 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { CameraTabs, Camera } from "./camera-tabs";
-import { Drill, KeyIdea, Recap, Books } from "./lesson-blocks";
+import { Drill, KeyIdea, Recap, Books, Figure, FigureRow } from "./lesson-blocks";
 
 const components = {
   CameraTabs,
@@ -10,6 +10,8 @@ const components = {
   KeyIdea,
   Recap,
   Books,
+  Figure,
+  FigureRow,
   table: (props: React.ComponentProps<"table">) => (
     <div className="table-scroll">
       <table {...props} />

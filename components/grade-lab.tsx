@@ -14,12 +14,35 @@ const BEST_KEY = "cfs-lab";
 
 type Best = Record<string, number>;
 
+/* What the big frame is showing. The whole point of the Lab is flipping
+   between these three, so they live above the image as a visible switch,
+   not as a hidden hold-to-peek. */
+type ViewKey = "graded" | "flat" | "reference";
+
+const VIEWS: { key: ViewKey; label: string; hint: string }[] = [
+  {
+    key: "graded",
+    label: "Your grade",
+    hint: "Live — this is what your sliders are doing.",
+  },
+  {
+    key: "flat",
+    label: "Before",
+    hint: "The untouched negative you started from.",
+  },
+  {
+    key: "reference",
+    label: "Reference",
+    hint: "The target. Flip between this and your grade to spot what's off.",
+  },
+];
+
 export function GradeLab() {
   const [exIndex, setExIndex] = useState(0);
   const ex = labExercises[exIndex];
 
   const [settings, setSettings] = useState<GradeSettings>({ ...ZERO_GRADE });
-  const [showBefore, setShowBefore] = useState(false);
+  const [view, setView] = useState<ViewKey>("graded");
   const [score, setScore] = useState<number | null>(null);
   const [hints, setHints] = useState<string[]>([]);
   const [best, setBest] = useState<Best>({});
@@ -46,6 +69,7 @@ export function GradeLab() {
     setSettings({ ...ZERO_GRADE });
     setScore(null);
     setHints([]);
+    setView("graded");
     let cancelled = false;
 
     const load = (src: string) =>
@@ -141,14 +165,17 @@ export function GradeLab() {
   useEffect(() => {
     if (!loaded) return;
     cancelAnimationFrame(raf.current);
-    raf.current = requestAnimationFrame(() => render(settings, showBefore));
+    raf.current = requestAnimationFrame(() =>
+      render(settings, view === "flat")
+    );
     return () => cancelAnimationFrame(raf.current);
-  }, [settings, showBefore, loaded, render]);
+  }, [settings, view, loaded, render]);
 
   const develop = () => {
     const canvas = canvasRef.current;
     const ref = refData.current;
     if (!canvas || !ref) return;
+    setView("graded"); // score what they made, and show it
     render(settings, false);
     const ctx = canvas.getContext("2d")!;
     const user = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
@@ -224,28 +251,61 @@ export function GradeLab() {
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_260px]">
         {/* Canvas + reference */}
         <div>
+          {/* The before/after switch — the most-used control in the Lab,
+              so it sits above the frame in plain sight. */}
+          <div
+            className="mb-3 flex gap-1.5"
+            role="tablist"
+            aria-label="What the frame shows"
+          >
+            {VIEWS.map((v) => (
+              <button
+                key={v.key}
+                role="tab"
+                aria-selected={view === v.key}
+                onClick={() => setView(v.key)}
+                className={`pill pill-sm ${
+                  view === v.key ? "pill-solid" : "pill-ghost"
+                }`}
+              >
+                {v.label}
+              </button>
+            ))}
+          </div>
+
           <div className="relative border border-line bg-ink">
             <canvas
               ref={canvasRef}
               className="block h-auto w-full"
-              aria-label="Your graded image"
+              aria-label={
+                view === "flat"
+                  ? "The flat, ungraded image"
+                  : "Your graded image"
+              }
             />
+            {view === "reference" && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={withBase(`/lab/${ex.slug}/ref.jpg`)}
+                alt="The reference grade you are matching"
+                className="absolute inset-0 h-full w-full"
+              />
+            )}
             {!loaded && (
               <p className="label absolute inset-0 flex items-center justify-center text-paper-faint">
                 Loading negative…
               </p>
             )}
-            <button
-              onPointerDown={() => setShowBefore(true)}
-              onPointerUp={() => setShowBefore(false)}
-              onPointerLeave={() => setShowBefore(false)}
-              className="label absolute bottom-3 left-3 border border-line bg-charcoal/80 px-3 py-1.5 text-paper-dim backdrop-blur hover:text-paper"
-            >
-              {showBefore ? "Flat (before)" : "Hold for before"}
-            </button>
+            <p className="label absolute left-3 top-3 bg-charcoal/80 px-2.5 py-1 text-paper backdrop-blur">
+              {VIEWS.find((v) => v.key === view)!.label}
+            </p>
           </div>
 
-          <div className="mt-4 flex items-start gap-4">
+          <p className="mt-3 text-sm text-paper-dim">
+            {VIEWS.find((v) => v.key === view)!.hint}
+          </p>
+
+          <div className="mt-5 flex items-start gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={withBase(`/lab/${ex.slug}/ref.jpg`)}
@@ -255,8 +315,9 @@ export function GradeLab() {
             <div>
               <p className="label text-signal">Match this</p>
               <p className="mt-1 text-xs leading-relaxed text-paper-faint">
-                The reference grade. Get your canvas to feel like this — the
-                score measures how close the pixels actually are.
+                The reference grade, kept here while you work. Get your frame
+                to feel like it — the score measures how close the pixels
+                actually are.
               </p>
               <p className="label mt-2 text-paper-faint">
                 Photo: {ex.credit.photo} — {ex.credit.author}

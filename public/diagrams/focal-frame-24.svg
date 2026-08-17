@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Rendered frame at 24 millimetres">
+<defs><clipPath id="f"><rect width="600" height="400"/></clipPath></defs>
+<rect width="600" height="400" fill="#EFE9DE"/>
+<g clip-path="url(#f)">
+<rect x="-738.5" y="-21.5" width="2076.9" height="392.3" fill="#E2D9C9"/>
+<line x1="0" y1="370.8" x2="600" y2="370.8" stroke="rgba(34,29,23,0.38)"/>
+<rect x="-20.8" y="122.7" width="64.6" height="115.4" fill="#CFC4B0" stroke="rgba(34,29,23,0.38)" stroke-width="1"/>
+<rect x="-20.8" y="7.3" width="64.6" height="80.8" fill="#CFC4B0" stroke="rgba(34,29,23,0.38)" stroke-width="1"/>
+<rect x="94.6" y="122.7" width="64.6" height="115.4" fill="#CFC4B0" stroke="rgba(34,29,23,0.38)" stroke-width="1"/>
+<rect x="94.6" y="7.3" width="64.6" height="80.8" fill="#CFC4B0" stroke="rgba(34,29,23,0.38)" stroke-width="1"/>
+<rect x="210.0" y="122.7" width="64.6" height="115.4" fill="#CFC4B0" stroke="rgba(34,29,23,0.38)" stroke-width="1"/>
+<rect x="210.0" y="7.3" width="64.6" height="80.8" fill="#CFC4B0" stroke="rgba(34,29,23,0.38)" stroke-width="1"/>
+<rect x="325.4" y="122.7" width="64.6" height="115.4" fill="#FF6A1A" fill-opacity="0.22" stroke="#FF6A1A" stroke-width="2.5"/>
+<rect x="325.4" y="7.3" width="64.6" height="80.8" fill="#CFC4B0" stroke="rgba(34,29,23,0.38)" stroke-width="1"/>
+<rect x="440.8" y="122.7" width="64.6" height="115.4" fill="#CFC4B0" stroke="rgba(34,29,23,0.38)" stroke-width="1"/>
+<rect x="440.8" y="7.3" width="64.6" height="80.8" fill="#CFC4B0" stroke="rgba(34,29,23,0.38)" stroke-width="1"/>
+<rect x="556.2" y="122.7" width="64.6" height="115.4" fill="#CFC4B0" stroke="rgba(34,29,23,0.38)" stroke-width="1"/>
+<rect x="556.2" y="7.3" width="64.6" height="80.8" fill="#CFC4B0" stroke="rgba(34,29,23,0.38)" stroke-width="1"/>
+<rect x="33.2" y="18.4" width="14.6" height="421.6" fill="rgba(34,29,23,0.38)"/>
+<rect x="552.2" y="18.4" width="14.6" height="421.6" fill="rgba(34,29,23,0.38)"/>
+<path d="M 162.9 208.6 L 8.6 251.4 L -42.9 697.1 L 471.4 697.1 L 420.0 251.4 L 265.7 208.6 Z" fill="#221D17"/>
+<circle cx="214.3" cy="97.1" r="90.0" fill="#221D17"/>
+</g>
+<rect x="0" y="0" width="600" height="400" fill="none" stroke="rgba(34,29,23,0.25)" stroke-width="2"/>
+<g font-family="system-ui, sans-serif" font-size="18" font-weight="600"><rect x="14" y="14" width="76" height="32" fill="#221D17"/><text x="26" y="36" fill="#EFE9DE">24mm</text></g>
+</svg>

@@ -72,10 +72,13 @@ content/acts/<act>/<lesson>.mdx # written lessons
 content/cameras/<system>.mdx    # camera setup guides
 quizzes/                        # tutor question banks + drill rubrics
 lib/lab.ts + scripts/make-lab.py# Grade Lab exercises (pipeline + image generation)
+scripts/make-focal-diagrams.py  # lesson figures -> public/diagrams/*.svg (real projection maths)
 app/                            # Next.js App Router pages (fully static)
 ```
 
-Lesson MDX components: `<CameraTabs>`/`<Camera system="...">`, `<Drill>`, `<KeyIdea>`, `<Recap>`, `<Books>`.
+Lesson MDX components: `<CameraTabs>`/`<Camera system="...">`, `<Drill>`, `<KeyIdea>`, `<Recap>`, `<Books>`, `<Figure>`/`<FigureRow>`.
+
+Figures are generated, not drawn: `python3 scripts/make-focal-diagrams.py` rewrites `public/diagrams/`. Change the scene constants at the top of the script rather than editing the SVG, so the numbers in the captions stay true.
 
 ## Develop
 

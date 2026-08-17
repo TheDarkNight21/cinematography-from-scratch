@@ -282,6 +282,16 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* Figures get more air than a paragraph, and their captions less. */
+.prose-film figure {
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+.prose-film figure + p,
+.prose-film > div:has(figure) + p {
+  margin-top: 1.1em;
+}
+
 /* Wide tables scroll inside their container, never the page. */
 .table-scroll {
   overflow-x: auto;
