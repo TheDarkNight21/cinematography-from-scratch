@@ -27,12 +27,12 @@ export default function LabPage() {
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper-faint">
         Stuck? Copy your grade report and paste it to your Claude Code tutor
         (see the{" "}
-        <Link
-          href="/about"
+        <a
+          href="https://github.com/TheDarkNight21/cinematography-from-scratch#use-it-with-claude-code-the-tutor"
           className="text-signal underline underline-offset-4"
         >
           repo README
-        </Link>
+        </a>
         ) — it knows the pipeline and will coach you without spoiling the
         answer. The concepts behind these controls live in{" "}
         <Link

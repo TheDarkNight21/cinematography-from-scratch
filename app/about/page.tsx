@@ -73,6 +73,24 @@ export default function AboutPage() {
         </p>
       </div>
 
+      <h2 className="display mt-16 text-3xl text-paper">
+        The tutor in the repo
+      </h2>
+      <p className="mt-3 text-sm leading-relaxed text-paper-dim">
+        This whole site lives in a public GitHub repo — and the repo doubles
+        as an AI tutor. Clone it, open Claude Code inside, and say{" "}
+        <code className="timecode text-paper">quiz me</code>: a placement quiz
+        finds your starting lesson. It can also quiz you per act, review your
+        drill footage against each drill&apos;s rubric, and critique your
+        Grade Lab reports without spoiling the answers.{" "}
+        <a
+          href="https://github.com/TheDarkNight21/cinematography-from-scratch"
+          className="text-signal underline underline-offset-4"
+        >
+          Get it on GitHub →
+        </a>
+      </p>
+
       <h2 className="display mt-16 text-3xl text-paper">The canon</h2>
       <p className="mt-3 text-sm text-paper-dim">
         The curriculum is an original work, but it stands on these books.

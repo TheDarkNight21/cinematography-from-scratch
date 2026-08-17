@@ -97,7 +97,13 @@ export default function RootLayout({
           <footer className="border-t border-line">
             <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
               <p className="timecode text-paper-faint">
-                Cinematography from Scratch — free, forever
+                Cinematography from Scratch — free, forever ·{" "}
+                <a
+                  href="https://github.com/TheDarkNight21/cinematography-from-scratch"
+                  className="text-paper-dim underline underline-offset-4 hover:text-paper"
+                >
+                  GitHub
+                </a>
               </p>
               <p className="timecode text-paper-faint">
                 Shot on whatever you have<span className="text-signal"> ●</span>
