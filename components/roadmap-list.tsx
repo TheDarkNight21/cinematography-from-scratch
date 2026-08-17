@@ -12,20 +12,20 @@ export function RoadmapList() {
     <div>
       <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="timecode mb-3 text-paper-faint">The full path</p>
+          <p className="label mb-3 text-paper-faint">The full path</p>
           <h1 className="display text-5xl text-paper sm:text-6xl">Roadmap</h1>
         </div>
         {ready && completed.size > 0 && (
           <div className="text-right">
-            <p className="timecode text-signal">
-              {String(completed.size).padStart(2, "0")}/{totalLessons} frames
+            <p className="label text-signal">
+              {completed.size} of {totalLessons} frames
               exposed
             </p>
             <button
               onClick={() => {
                 if (window.confirm("Reset all progress?")) reset();
               }}
-              className="timecode mt-2 text-paper-faint underline underline-offset-4 hover:text-paper"
+              className="label mt-2 text-paper-faint underline underline-offset-4 hover:text-paper"
             >
               Reset progress
             </button>
@@ -41,8 +41,8 @@ export function RoadmapList() {
                 <span className="text-signal">Act {act.numeral}</span> —{" "}
                 {act.title}
               </h2>
-              <p className="timecode text-paper-faint">
-                {String(act.lessons.length).padStart(2, "0")} lessons
+              <p className="label text-paper-faint">
+                {act.lessons.length} lessons
               </p>
             </div>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-paper-dim">
@@ -63,7 +63,7 @@ export function RoadmapList() {
                       className="group flex items-baseline gap-4 py-4 transition-colors hover:bg-ink max-sm:flex-wrap sm:gap-6 sm:px-3"
                     >
                       <span
-                        className={`timecode ${
+                        className={`label ${
                           done ? "text-signal" : "text-paper-faint"
                         }`}
                       >
@@ -81,9 +81,9 @@ export function RoadmapList() {
                           {lesson.summary}
                         </span>
                       </span>
-                      <span className="timecode shrink-0 text-paper-faint">
+                      <span className="label shrink-0 text-paper-faint">
                         {lesson.status === "outline"
-                          ? "In development"
+                          ? "Being written"
                           : done
                             ? "Exposed ●"
                             : `${lesson.minutes} min`}

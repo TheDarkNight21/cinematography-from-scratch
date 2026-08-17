@@ -14,7 +14,7 @@ export function CameraTabs({ children }: { children: React.ReactNode }) {
   return (
     <section className="my-10 border border-line-paper bg-[rgba(20,18,16,0.04)]">
       <div className="flex items-center justify-between border-b border-line-paper px-4 py-2.5 max-sm:flex-col max-sm:items-start max-sm:gap-2">
-        <span className="timecode text-[#6e6559]">On your camera</span>
+        <span className="label text-[#6e6559]">On your camera</span>
         <div className="flex gap-1" role="tablist" aria-label="Camera system">
           {cameras.map((c) => (
             <button
@@ -22,7 +22,7 @@ export function CameraTabs({ children }: { children: React.ReactNode }) {
               role="tab"
               aria-selected={camera === c.slug}
               onClick={() => setCamera(c.slug)}
-              className={`timecode px-3 py-1 transition-colors ${
+              className={`label rounded-full px-3 py-1 transition-colors ${
                 camera === c.slug
                   ? "bg-charcoal text-signal"
                   : "text-[#6e6559] hover:text-charcoal"
@@ -39,7 +39,7 @@ export function CameraTabs({ children }: { children: React.ReactNode }) {
             {children}
           </ActiveCameraContext.Provider>
         ) : (
-          <p className="timecode text-[#6e6559]">Loading your camera…</p>
+          <p className="label text-[#6e6559]">Loading your camera…</p>
         )}
       </div>
     </section>

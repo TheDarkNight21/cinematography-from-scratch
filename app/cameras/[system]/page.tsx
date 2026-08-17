@@ -29,7 +29,7 @@ export default async function CameraPage({ params }: Props) {
     <article>
       <header className="border-b border-line">
         <div className="mx-auto max-w-3xl px-5 py-14">
-          <p className="timecode text-paper-faint">
+          <p className="label text-paper-faint">
             Setup guide · {cam.models}
           </p>
           <h1 className="display mt-4 text-5xl text-paper sm:text-6xl">

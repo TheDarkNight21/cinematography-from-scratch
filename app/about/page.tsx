@@ -48,46 +48,52 @@ const books = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-16">
-      <p className="timecode mb-3 text-paper-faint">The mission</p>
+      <p className="label mb-3 text-paper-faint">Why this exists</p>
       <h1 className="display text-5xl text-paper sm:text-6xl">About</h1>
 
       <div className="mt-8 space-y-5 text-[0.9375rem] leading-relaxed text-paper-dim">
         <p>
-          Engineering has &ldquo;from scratch&rdquo; curricula for everything —
-          AI, databases, compilers. Free, opinionated, zero-to-competent paths
-          where you always know what to learn next. Cinematography never got
-          one. What it has instead is a sea of disconnected tutorials, gear
-          reviews, and &ldquo;5 TIPS for CINEMATIC footage&rdquo; thumbnails.
+          Making beautiful images stopped being gatekept by money a long time
+          ago — the camera in your pocket is extraordinary. What still gates
+          it is knowing what to learn, and in what order. What&apos;s online
+          instead is a sea of disconnected tutorials, gear reviews, and
+          &ldquo;5 TIPS for CINEMATIC footage&rdquo; thumbnails that never add
+          up to being able to do it.
         </p>
         <p>
-          This site is that missing path. One opinionated sequence from
+          This site is one path instead. A single opinionated sequence from
           &ldquo;what is exposure&rdquo; to publishing graded, deliberate,
           cinematic work — built on the books professionals actually learned
           from, and translated into the exact menus of the camera you already
-          own.
+          own. &ldquo;From scratch&rdquo; means what it says: it assumes you
+          know nothing, and there is nothing to buy.
         </p>
         <p className="text-paper">
-          It&apos;s aimed especially at people in technical fields who want to
-          make content but hesitate because they don&apos;t know how to make it
-          look good. You debugged worse. This is learnable.
+          It&apos;s for anyone who has ever looked at their own photos and
+          known they should have come out better. You don&apos;t need a film
+          degree, a cinema camera, or an eye you were born with. You need to
+          know what the controls do and then go use them — and that is a
+          thing people learn, in an order, like this one.
         </p>
       </div>
 
       <h2 className="display mt-16 text-3xl text-paper">
-        The tutor in the repo
+        A tutor, if you want one
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-paper-dim">
-        This whole site lives in a public GitHub repo — and the repo doubles
-        as an AI tutor. Clone it, open Claude Code inside, and say{" "}
-        <code className="timecode text-paper">quiz me</code>: a placement quiz
-        finds your starting lesson. It can also quiz you per act, review your
-        drill footage against each drill&apos;s rubric, and critique your
-        Grade Lab reports without spoiling the answers.{" "}
+        Optional and free. Every word of this course is also a folder of plain
+        files you can download, and if you open that folder with an AI
+        assistant like Claude Code, it becomes a tutor that has read the whole
+        curriculum. Say{" "}
+        <span className="text-paper">&ldquo;quiz me&rdquo;</span> and a
+        placement quiz finds your starting lesson. It also quizzes you act by
+        act, reviews your drill footage against that drill&apos;s rubric, and
+        critiques your Grade Lab attempts without spoiling the answers.{" "}
         <a
           href="https://github.com/TheDarkNight21/cinematography-from-scratch"
           className="text-signal underline underline-offset-4"
         >
-          Get it on GitHub →
+          Download it here →
         </a>
       </p>
 
@@ -101,7 +107,7 @@ export default function AboutPage() {
           <li key={b.title} className="border-l-2 border-signal pl-5">
             <p className="font-medium text-paper">
               {b.title}{" "}
-              <span className="timecode text-paper-faint">— {b.author}</span>
+              <span className="label text-paper-faint">— {b.author}</span>
             </p>
             <p className="mt-1 text-sm text-paper-dim">{b.note}</p>
           </li>
@@ -111,9 +117,9 @@ export default function AboutPage() {
       <div className="mt-16 border-t border-line pt-10">
         <Link
           href="/learn/seeing-light/how-a-camera-sees"
-          className="display text-2xl text-signal halation"
+          className="pill pill-lg pill-solid halation-box"
         >
-          Enough reading about it. Start Act I →
+          Enough reading about it — start Act I
         </Link>
       </div>
     </div>

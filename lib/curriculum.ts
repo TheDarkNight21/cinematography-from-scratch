@@ -232,7 +232,7 @@ export const acts: Act[] = [
         slug: "luts",
         title: "LUTs",
         summary:
-          "A LUT is literally a lookup table. Conversion LUTs vs. creative LUTs, and how not to abuse them.",
+          "A LUT is a saved color recipe. Conversion LUTs vs. creative LUTs, and how not to abuse them.",
         status: "outline",
         minutes: 8,
       },

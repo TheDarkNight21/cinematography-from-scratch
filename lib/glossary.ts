@@ -33,7 +33,7 @@ export const glossary: Term[] = [
   { term: "Lead room", def: "Extra space in the frame in the direction a subject is looking or moving. Without it, the frame feels like a wall in front of them." },
   { term: "Letterboxing", def: "Black bars above and below the image, either from a wider aspect ratio or added deliberately. Signals 'cinema' because widescreen historically meant film." },
   { term: "Log profile", def: "A picture profile that encodes brightness logarithmically, preserving far more dynamic range in a flat, gray-looking image intended for grading. S-Log3, F-Log2, ProRes Log are all flavors of the same idea." },
-  { term: "LUT", def: "A lookup table — literally a table mapping input colors to output colors. Conversion LUTs translate log footage to a viewable standard; creative LUTs apply a look." },
+  { term: "LUT", def: "A saved color recipe — a table that maps every input color to an output color. Conversion LUTs translate log footage to a viewable standard; creative LUTs apply a look." },
   { term: "Metering", def: "The camera's measurement of scene brightness, used to suggest or set exposure. Meters assume the world averages to middle gray — which is exactly when they're wrong." },
   { term: "Motivated light", def: "Lighting that appears to come from a source visible or implied in the scene — a window, a lamp, a screen. The core principle that separates lit from 'lit-looking'." },
   { term: "ND filter", def: "Neutral density — sunglasses for your lens. Cuts light without changing color so you can hold a wide aperture and a 180° shutter in daylight." },

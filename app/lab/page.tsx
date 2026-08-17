@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 export default function LabPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-16">
-      <p className="timecode mb-3 text-paper-faint">
-        Practice darkroom · 03 negatives
+      <p className="label mb-3 text-paper-faint">
+        Practice darkroom · 3 negatives
       </p>
       <h1 className="display text-5xl text-paper sm:text-6xl">
         The Grade Lab
@@ -25,16 +25,16 @@ export default function LabPage() {
         Score 90+ and it&apos;s a print.
       </p>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper-faint">
-        Stuck? Copy your grade report and paste it to your Claude Code tutor
-        (see the{" "}
+        Stuck? Copy your grade report and paste it to the course&apos;s AI
+        tutor (
         <a
           href="https://github.com/TheDarkNight21/cinematography-from-scratch#use-it-with-claude-code-the-tutor"
           className="text-signal underline underline-offset-4"
         >
-          repo README
+          how to set that up
         </a>
-        ) — it knows the pipeline and will coach you without spoiling the
-        answer. The concepts behind these controls live in{" "}
+        ) — it knows what each control did and will coach you without spoiling
+        the answer. The ideas behind these controls live in{" "}
         <Link
           href="/roadmap#log-and-color"
           className="text-signal underline underline-offset-4"

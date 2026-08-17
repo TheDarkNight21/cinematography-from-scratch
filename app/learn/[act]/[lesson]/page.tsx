@@ -41,14 +41,14 @@ export default async function LessonPage({ params }: Props) {
       {/* Slate: the dark lesson header */}
       <header className="border-b border-line">
         <div className="mx-auto max-w-3xl px-5 py-14">
-          <p className="timecode text-paper-faint">
+          <p className="label text-paper-faint">
             <Link
               href={`/roadmap#${act.slug}`}
               className="transition-colors hover:text-paper"
             >
               Act {act.numeral} — {act.title}
             </Link>{" "}
-            · Lesson {String(index + 1).padStart(2, "0")}
+            · Lesson {index + 1}
             {lesson.status === "written" && <> · {lesson.minutes} min</>}
           </p>
           <h1 className="display mt-4 text-4xl text-paper sm:text-6xl">
@@ -68,7 +68,7 @@ export default async function LessonPage({ params }: Props) {
       ) : (
         <div className="script-page">
           <div className="mx-auto max-w-3xl px-5 py-20">
-            <p className="timecode text-[#6e6559]">In development</p>
+            <p className="label text-[#6e6559]">Being written</p>
             <p className="prose-film mt-4 max-w-xl text-lg">
               This lesson is being written. The roadmap shows you exactly
               where it fits — check back soon, or keep working through the
@@ -76,7 +76,7 @@ export default async function LessonPage({ params }: Props) {
             </p>
             <Link
               href="/roadmap"
-              className="timecode mt-8 inline-block border border-line-paper px-5 py-3 text-[#221d17] transition-colors hover:bg-charcoal hover:text-paper"
+              className="label mt-8 inline-block border border-line-paper px-5 py-3 text-[#221d17] transition-colors hover:bg-charcoal hover:text-paper"
             >
               Back to the roadmap
             </Link>
@@ -98,7 +98,7 @@ export default async function LessonPage({ params }: Props) {
                 href={`/learn/${prev.act.slug}/${prev.lesson.slug}`}
                 className="group max-w-[45%]"
               >
-                <p className="timecode text-paper-faint">← Previous</p>
+                <p className="label text-paper-faint">← Previous</p>
                 <p className="mt-1 text-sm text-paper-dim transition-colors group-hover:text-paper">
                   {prev.lesson.title}
                 </p>
@@ -111,7 +111,7 @@ export default async function LessonPage({ params }: Props) {
                 href={`/learn/${next.act.slug}/${next.lesson.slug}`}
                 className="group max-w-[45%] text-right"
               >
-                <p className="timecode text-paper-faint">Next →</p>
+                <p className="label text-paper-faint">Next →</p>
                 <p className="mt-1 text-sm text-paper-dim transition-colors group-hover:text-paper">
                   {next.lesson.title}
                 </p>

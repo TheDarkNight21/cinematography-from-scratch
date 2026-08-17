@@ -182,7 +182,7 @@ export function GradeLab() {
       exercise: ex.slug,
       settings,
       score,
-      note: "Paste this to your Claude Code tutor in the repo for a critique — it knows the pipeline and the exercise targets (lib/lab.ts).",
+      note: "Paste this to the course tutor for a critique — it knows the pipeline and the exercise targets (lib/lab.ts).",
     };
     await navigator.clipboard.writeText(JSON.stringify(report, null, 2));
     setCopied(true);
@@ -199,13 +199,11 @@ export function GradeLab() {
             role="tab"
             aria-selected={i === exIndex}
             onClick={() => setExIndex(i)}
-            className={`timecode border px-4 py-2.5 transition-colors ${
-              i === exIndex
-                ? "border-signal bg-signal text-charcoal"
-                : "border-line text-paper-dim hover:border-paper hover:text-paper"
+            className={`pill pill-sm ${
+              i === exIndex ? "pill-solid" : "pill-ghost"
             }`}
           >
-            {String(i + 1).padStart(2, "0")} {e.title}
+            {i + 1} · {e.title}
             {best[e.slug] !== undefined && (
               <span className={i === exIndex ? "" : "text-signal"}>
                 {" "}
@@ -233,7 +231,7 @@ export function GradeLab() {
               aria-label="Your graded image"
             />
             {!loaded && (
-              <p className="timecode absolute inset-0 flex items-center justify-center text-paper-faint">
+              <p className="label absolute inset-0 flex items-center justify-center text-paper-faint">
                 Loading negative…
               </p>
             )}
@@ -241,7 +239,7 @@ export function GradeLab() {
               onPointerDown={() => setShowBefore(true)}
               onPointerUp={() => setShowBefore(false)}
               onPointerLeave={() => setShowBefore(false)}
-              className="timecode absolute bottom-3 left-3 border border-line bg-charcoal/80 px-3 py-1.5 text-paper-dim backdrop-blur hover:text-paper"
+              className="label absolute bottom-3 left-3 border border-line bg-charcoal/80 px-3 py-1.5 text-paper-dim backdrop-blur hover:text-paper"
             >
               {showBefore ? "Flat (before)" : "Hold for before"}
             </button>
@@ -255,12 +253,12 @@ export function GradeLab() {
               className="w-40 border border-line"
             />
             <div>
-              <p className="timecode text-signal">Match this</p>
+              <p className="label text-signal">Match this</p>
               <p className="mt-1 text-xs leading-relaxed text-paper-faint">
                 The reference grade. Get your canvas to feel like this — the
                 score measures how close the pixels actually are.
               </p>
-              <p className="timecode mt-2 text-paper-faint">
+              <p className="label mt-2 text-paper-faint">
                 Photo: {ex.credit.photo} — {ex.credit.author}
               </p>
             </div>
@@ -272,8 +270,8 @@ export function GradeLab() {
           {SLIDER_DEFS.map((d) => (
             <label key={d.key} className="mb-4 block">
               <span className="flex items-baseline justify-between">
-                <span className="timecode text-paper-dim">{d.label}</span>
-                <span className="timecode text-paper">
+                <span className="label text-paper-dim">{d.label}</span>
+                <span className="label text-paper">
                   {d.key === "ev"
                     ? settings.ev.toFixed(2)
                     : settings[d.key]}
@@ -300,7 +298,7 @@ export function GradeLab() {
             <button
               onClick={develop}
               disabled={!loaded}
-              className="display halation-box border border-signal bg-signal px-5 py-3 text-lg text-charcoal transition-transform hover:-translate-y-0.5 disabled:opacity-50"
+              className="pill pill-lg pill-solid halation-box disabled:opacity-50"
             >
               Develop
             </button>
@@ -310,22 +308,22 @@ export function GradeLab() {
                 setScore(null);
                 setHints([]);
               }}
-              className="timecode border border-line px-5 py-3 text-paper-dim hover:border-paper hover:text-paper"
+              className="pill pill-sm pill-ghost"
             >
               Reset
             </button>
             <button
               onClick={copyReport}
               disabled={score === null}
-              className="timecode border border-line px-5 py-3 text-paper-dim hover:border-paper hover:text-paper disabled:opacity-40"
+              className="pill pill-sm pill-ghost disabled:opacity-40"
             >
-              {copied ? "Copied — paste it to Claude" : "Copy grade report"}
+              {copied ? "Copied — paste it to your tutor" : "Copy grade report"}
             </button>
           </div>
 
           {score !== null && (
             <div className="mt-6 border border-line bg-ink p-4">
-              <p className="timecode text-paper-faint">Print quality</p>
+              <p className="label text-paper-faint">Print quality</p>
               <p
                 className={`display mt-1 text-5xl ${
                   score >= 90

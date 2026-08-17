@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function CamerasPage() {
   return (
     <div className="mx-auto max-w-4xl px-5 py-16">
-      <p className="timecode mb-3 text-paper-faint">Setup guides</p>
+      <p className="label mb-3 text-paper-faint">Setup guides</p>
       <h1 className="display text-5xl text-paper sm:text-6xl">Cameras</h1>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper-dim">
         Pick your system once and every lesson&apos;s &ldquo;On your
@@ -33,11 +33,11 @@ export default function CamerasPage() {
                 {cam.summary}
               </p>
             </div>
-            <p className="timecode text-paper-faint">{cam.models}</p>
+            <p className="label text-paper-faint">{cam.models}</p>
           </Link>
         ))}
       </div>
-      <p className="timecode mt-10 text-paper-faint">
+      <p className="label mt-10 text-paper-faint">
         Canon and Lumix guides are on the roadmap.
       </p>
     </div>

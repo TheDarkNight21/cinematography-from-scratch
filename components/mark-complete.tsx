@@ -17,11 +17,7 @@ export function MarkComplete({
   return (
     <button
       onClick={() => toggle(id)}
-      className={`timecode border px-5 py-3 transition-all ${
-        done
-          ? "border-signal bg-signal text-charcoal halation-box"
-          : "border-line text-paper-dim hover:border-paper hover:text-paper"
-      }`}
+      className={`pill pill-lg ${done ? "pill-solid halation-box" : "pill-ghost"}`}
     >
       {done ? "Frame exposed — done" : "Mark lesson complete"}
     </button>

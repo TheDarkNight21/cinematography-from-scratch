@@ -1,11 +1,11 @@
 # Cinematography from Scratch
 
-**A free, zero-to-cinematic curriculum for photography and videography.**
-The ["AI Engineering from Scratch"](https://aiengineeringfromscratch.com) idea, applied to the craft of making cinematic images — an opinionated path from "what is exposure" to publishing graded, deliberate work. No signup, no paywall, forever.
+**Anyone can learn to film. This is the order to learn it in.**
+A free curriculum for photography and videography — one opinionated path from "what is exposure" to publishing graded, deliberate, cinematic work. No signup, no paywall, forever.
 
 **▶ Learn here: https://thedarknight21.github.io/cinematography-from-scratch/**
 
-Built for anyone, aimed especially at people in technical fields who want to make content but hesitate because they don't know how to make it look good. You debugged worse. This is learnable.
+For anyone who has ever looked at their own photos and known they should have come out better. No film degree, no cinema camera, no eye you were born with — just knowing what the controls do, in the right order, on the camera you already own.
 
 ## How to use the platform
 
@@ -21,7 +21,7 @@ Pick your camera once (iPhone / Sony α / Fujifilm X) and every lesson's "On you
 
 ## Use it with Claude Code (the tutor)
 
-Like AI Engineering from Scratch, this repo doubles as an AI tutor. Clone it, open [Claude Code](https://claude.com/claude-code) inside, and the repo's `CLAUDE.md` turns Claude into the course tutor:
+Optional, and free. This whole course is also a folder of plain files you can download. Open it with [Claude Code](https://claude.com/claude-code) and `CLAUDE.md` turns Claude into the course tutor — it has read every lesson:
 
 ```bash
 git clone https://github.com/TheDarkNight21/cinematography-from-scratch.git

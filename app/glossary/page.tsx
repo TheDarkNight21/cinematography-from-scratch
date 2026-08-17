@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function GlossaryPage() {
   return (
     <div className="mx-auto max-w-4xl px-5 py-16">
-      <p className="timecode mb-3 text-paper-faint">
-        {String(glossary.length).padStart(2, "0")} terms
+      <p className="label mb-3 text-paper-faint">
+        {glossary.length} terms
       </p>
       <h1 className="display text-5xl text-paper sm:text-6xl">Glossary</h1>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper-dim">
