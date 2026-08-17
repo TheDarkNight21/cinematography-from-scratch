@@ -70,6 +70,12 @@ export default function RootLayout({
                   Cameras
                 </Link>
                 <Link
+                  href="/lab"
+                  className="timecode text-paper-dim hover:text-paper transition-colors"
+                >
+                  Lab
+                </Link>
+                <Link
                   href="/glossary"
                   className="timecode text-paper-dim hover:text-paper transition-colors max-sm:hidden"
                 >

@@ -145,6 +145,35 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ————— The Grade Lab ————— */}
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-xl">
+              <p className="timecode mb-4 text-paper-faint">
+                Practice darkroom
+              </p>
+              <h2 className="display text-4xl text-paper sm:text-5xl">
+                The Grade Lab
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-paper-dim">
+                You can&apos;t learn color grading by watching. The Lab hands
+                you broken negatives — a wrong white balance, a flat log image,
+                a gray sunset — with real grading controls and a reference to
+                match. Score 90+ and it&apos;s a print. Get stuck, and your
+                Claude Code tutor will coach you through it.
+              </p>
+            </div>
+            <Link
+              href="/lab"
+              className="display border border-signal px-7 py-3.5 text-lg text-signal transition-colors hover:bg-signal hover:text-charcoal"
+            >
+              Enter the lab
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ————— The wink ————— */}
       <section>
         <div className="mx-auto max-w-6xl px-5 py-20 text-center">
