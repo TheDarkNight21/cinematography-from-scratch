@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cinematography from Scratch
 
-## Getting Started
+A free, zero-to-cinematic curriculum for photography and videography — the "AI Engineering from Scratch" idea, applied to the craft of making cinematic images. No signup, no paywall, forever.
 
-First, run the development server:
+**The path:** seven acts, 38 lessons — Seeing Light → The Frame → Motion → Log & Color → Light → The Edit & Sound → Ship It. Acts I–II (13 lessons) are fully written; the rest are outlined and in development.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**The loop:** every lesson = concept → *On your camera* (exact settings for iPhone / Sony α / Fujifilm X, and your choice persists site-wide) → a drill you go shoot. The artifact is footage you made.
+
+**The canon:** the curriculum is original writing grounded in the classics — *Understanding Exposure* (Peterson), *The Filmmaker's Eye* (Mercado), *The Five C's of Cinematography* (Mascelli), *Cinematography: Theory and Practice* (Brown), *Color Correction Handbook* (Van Hurkman), *Painting with Light* (Alton), *In the Blink of an Eye* (Murch).
+
+## Structure
+
+```
+lib/curriculum.ts        # single source of truth: acts, lessons, cameras
+content/acts/<act>/<lesson>.mdx   # written lessons
+content/cameras/<system>.mdx      # camera setup guides
+app/                     # Next.js App Router pages (fully static)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Lesson MDX uses a few components: `<CameraTabs>`/`<Camera system="...">`, `<Drill>`, `<KeyIdea>`, `<Recap>`, `<Books>`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Progress tracking is localStorage only — no accounts, no backend.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Develop
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Contribute
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Lessons marked `outline` in `lib/curriculum.ts` need writing. Match the lesson anatomy (concept → camera tabs → drill → recap → books), keep the voice serious-but-warm, and cite the canon rather than recycling listicles. Adding a camera system = one guide in `content/cameras/` + `<Camera>` blocks in lessons + one entry in `lib/curriculum.ts`.

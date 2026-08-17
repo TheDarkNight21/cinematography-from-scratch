@@ -1,69 +1,169 @@
-import Image from "next/image";
+import Link from "next/link";
+import { acts, cameras, totalLessons, writtenLessons } from "@/lib/curriculum";
+import { FilmStrip } from "@/components/filmstrip";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      {/* ————— Hero: the letterboxed thesis ————— */}
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28">
+          <p className="timecode mb-8 text-paper-faint">
+            A free curriculum · 00:00:00:00
+          </p>
+          <h1 className="display text-[clamp(3rem,10vw,8.5rem)] text-paper">
+            Cinematography
+            <br />
+            <span className="halation text-signal">from scratch</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-paper-dim">
+            You learned to code. Now learn to see. A zero-to-cinematic
+            curriculum for photography and videography — exposure, composition,
+            log, color, light — taught on the camera you already own. Free,
+            no signup, forever.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <Link
+              href="/learn/seeing-light/how-a-camera-sees"
+              className="display halation-box border border-signal bg-signal px-7 py-3.5 text-lg text-charcoal transition-transform hover:-translate-y-0.5"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Roll camera
+            </Link>
+            <Link
+              href="/roadmap"
+              className="timecode border border-line px-6 py-4 text-paper-dim transition-colors hover:border-paper hover:text-paper"
             >
-              Learning
-            </a>{" "}
-            center.
+              See the full roadmap
+            </Link>
+          </div>
+          <p className="timecode mt-10 text-paper-faint">
+            {String(totalLessons).padStart(2, "0")} lessons · 7 acts ·{" "}
+            {String(writtenLessons).padStart(2, "0")} live now
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        {/* halation bleed */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-signal opacity-[0.07] blur-3xl"
+        />
+      </section>
+
+      {/* ————— The loop ————— */}
+      <section className="border-b border-line">
+        <div className="mx-auto grid max-w-6xl gap-px px-5 py-14 sm:grid-cols-3">
+          {[
+            {
+              label: "Learn the concept",
+              copy: "Short, serious lessons built from the classic books — Understanding Exposure, The Filmmaker's Eye, the Color Correction Handbook — not recycled listicles.",
+            },
+            {
+              label: "Set it on your camera",
+              copy: "Every lesson translates the concept into exact settings and menus for your camera. Pick iPhone, Sony, or Fujifilm once — the whole site speaks your camera from then on.",
+            },
+            {
+              label: "Go shoot the drill",
+              copy: "Every lesson ends with a drill. The artifact isn't a certificate — it's footage you made. Your camera roll becomes the proof of progress.",
+            },
+          ].map((step, i) => (
+            <div key={step.label} className="border-l border-line py-2 pl-6 pr-4">
+              <p className="timecode mb-3 text-signal">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <h2 className="display text-2xl text-paper">{step.label}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-paper-dim">
+                {step.copy}
+              </p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* ————— The acts ————— */}
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <p className="timecode mb-10 text-paper-faint">
+            The path · seven acts
+          </p>
+          <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
+            {acts.map((act) => (
+              <Link
+                key={act.slug}
+                href={`/roadmap#${act.slug}`}
+                className="group block"
+              >
+                <p className="timecode text-paper-faint">
+                  Act {act.numeral} ·{" "}
+                  {String(act.lessons.length).padStart(2, "0")} lessons
+                  {act.lessons.every((l) => l.status === "outline") && (
+                    <span> · in development</span>
+                  )}
+                </p>
+                <h3 className="display mt-2 text-3xl text-paper transition-colors group-hover:text-signal">
+                  {act.title}
+                </h3>
+                <p className="mt-2 text-sm italic text-paper-dim">
+                  {act.tagline}
+                </p>
+                <div className="mt-4">
+                  <FilmStrip act={act} />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ————— Cameras ————— */}
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <p className="timecode mb-4 text-paper-faint">Your camera</p>
+          <h2 className="display max-w-2xl text-4xl text-paper sm:text-5xl">
+            The concepts are universal. The buttons aren&apos;t.
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper-dim">
+            Knowing what a log profile is means nothing if you can&apos;t find
+            it in the menu. Every lesson includes an &ldquo;On your
+            camera&rdquo; section, and each system gets a full setup guide.
+          </p>
+          <div className="mt-10 grid gap-px sm:grid-cols-3">
+            {cameras.map((cam) => (
+              <Link
+                key={cam.slug}
+                href={`/cameras/${cam.slug}`}
+                className="group border border-line bg-ink p-6 transition-colors hover:bg-ink-2"
+              >
+                <h3 className="display text-2xl text-paper transition-colors group-hover:text-signal">
+                  {cam.name}
+                </h3>
+                <p className="timecode mt-1 text-paper-faint">{cam.models}</p>
+                <p className="mt-4 text-sm leading-relaxed text-paper-dim">
+                  {cam.summary}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ————— The wink ————— */}
+      <section>
+        <div className="mx-auto max-w-6xl px-5 py-20 text-center">
+          <p className="prose-film mx-auto max-w-2xl text-xl italic text-paper-dim">
+            &ldquo;A LUT is literally a lookup table. Log footage is raw data
+            before parsing. You already think in systems —{" "}
+            <span className="not-italic text-paper">
+              this is just a new compiler target.
+            </span>
+            &rdquo;
+          </p>
+          <Link
+            href="/learn/seeing-light/how-a-camera-sees"
+            className="display mt-10 inline-block text-3xl text-signal halation transition-transform hover:-translate-y-0.5"
+          >
+            Start Act I →
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,0 +1,87 @@
+Your camera is lying to you, and auto mode is how it does it.
+
+Every time you press the shutter, the camera makes about a dozen creative decisions on your behalf: how bright the image should be, how much motion blur to allow, how blurry the background gets, how warm or cool the colors are. In auto mode, it makes them with one goal — produce a *technically acceptable* image. Not a beautiful one. Not an intentional one. Acceptable.
+
+Cinematography starts the moment you take those decisions back.
+
+## What actually happens when you take a picture
+
+Strip away the marketing and a camera is a simple machine:
+
+1. **Light** bounces off the world and enters the lens.
+2. The **aperture** — an adjustable hole in the lens — controls how much of it gets through.
+3. The **shutter** controls how long the sensor is allowed to collect it.
+4. The **sensor** converts photons into an electrical signal, and **ISO** determines how much that signal is amplified.
+5. A processor converts the signal into an image, applying a **picture profile** — a recipe for contrast, color, and sharpening.
+
+That's it. Five stages. Every setting you'll ever learn lives in one of them, and the first three — aperture, shutter, ISO — form the exposure triangle that Act I is built around.
+
+If you're coming from software: the sensor is the raw input stream, the picture profile is the parser, and auto mode is a framework making architectural decisions you never reviewed. This course is about dropping down a layer.
+
+<KeyIdea>
+A camera doesn't capture what you see. It captures light, according to settings. Whoever controls the settings controls the image — and right now, that's the camera, not you.
+</KeyIdea>
+
+## Why your eye is a hard act to follow
+
+Your eye is an absurdly good camera. It adapts to darkness a million-fold, refocuses instantly, and — this is the important one — perceives an enormous range of brightness at once. Stand in a dim room facing a bright window and you can see both the room *and* the world outside.
+
+Your camera can't. The span between the darkest and brightest thing a sensor can record simultaneously is called **dynamic range**, measured in **stops** — each stop being a doubling of light. Good cameras today manage 12–14 stops. A high-contrast real scene can exceed that easily.
+
+This is why your sunset photos have black, detail-less foregrounds, and your indoor videos have blown-out white windows. The camera couldn't hold both ends, and in auto mode, *it* chose which end to sacrifice. One recurring skill in this course is making that choice yourself — deciding what clips, what stays, and metering for the thing that matters.
+
+## The screen is not the image
+
+One more habit to install on day one: stop judging exposure by how the image looks on the back screen. The screen has its own brightness setting, you're often standing in glare, and your eyes are adapted to the scene around you. The same shot can look perfect at noon and radioactive at night.
+
+The tools that don't lie — histograms, zebras, false color — are coming in lesson six. For now, just install the suspicion.
+
+<CameraTabs>
+<Camera system="iphone">
+Your iPhone is a real camera for this course, but the stock Camera app hides nearly everything. Two things to do today:
+
+- **Download the Blackmagic Camera app** (free). It exposes shutter speed, ISO, white balance, and focus as manual controls — the entire point of Act I. The stock app can't do this.
+- In **Settings → Camera → Formats**, know where your resolution and frame-rate options live. If you have an iPhone 15 Pro or newer, note the **Apple ProRes / Log** option — that's Act IV material, but see where it lives.
+
+In Blackmagic Camera, tap the shutter-speed and ISO readouts at the bottom of the screen. Congratulations: you've seen your camera's actual decision-making, live. Watch the numbers change as you point at bright and dark things — that's auto exposure working in real time.
+</Camera>
+<Camera system="sony">
+Sony bodies expose everything, buried in one of the deepest menu systems in the industry. Today's orientation:
+
+- Find the **mode dial** and locate **M** (full manual), **A** (aperture priority), and **S** (shutter priority). Act I lives in these three.
+- Turn the mode dial to **A**, half-press the shutter, and watch the viewfinder readout: the camera shows aperture, shutter speed, and ISO along the bottom. Turn the control wheel and watch shutter speed compensate — that's the exposure triangle balancing itself.
+- Menu path to remember: **Exposure/Color** tab — almost everything in Act I lives there.
+
+Also find **DISP** (usually on the control wheel): it cycles viewfinder overlays. One of them includes a histogram — enable it now, we'll use it constantly.
+</Camera>
+<Camera system="fujifilm">
+Fujifilm is the best beginner system for this course for one reason: the controls are physical. No menu diving to see the triangle.
+
+- Look at the top plate: there's a **shutter speed dial**, an **ISO dial** (or ISO on a sub-dial), and an **aperture ring on the lens**. Every corner of the exposure triangle has its own piece of metal.
+- Each dial has an **A** position. All three on A = full auto. Turn any dial off A and you've taken that decision back. This physicality is exactly how we'll learn manual exposure — one dial at a time.
+- Press **DISP/BACK** to cycle screen overlays until you find the histogram. Turn it on and leave it on.
+
+Set all three dials to **A** for now, point the camera around, and watch the readouts in the viewfinder change. That's the machine deciding. Not for much longer.
+</Camera>
+</CameraTabs>
+
+<Drill>
+**The auto-mode autopsy.** Take your camera (or Blackmagic Camera on iPhone) and shoot the same scene three times: a room with a bright window in the frame.
+
+1. Let auto mode expose it. Look at what the camera sacrificed — the window or the room?
+2. Point at the window, lock exposure there (tap-and-hold on iPhone, half-press on Sony/Fuji), reframe, shoot.
+3. Point at the darkest part of the room, lock, reframe, shoot.
+
+Three completely different images of the same scene. Nothing about the scene changed — only the decision about *which light matters*. Keep these three shots; they're frame one of your progress.
+</Drill>
+
+<Recap>
+- A camera is five stages: lens → aperture → shutter → sensor/ISO → processing. Every setting lives in one of them.
+- Dynamic range is the span of brightness a sensor can hold at once, measured in stops. Real scenes routinely exceed it — someone has to choose what to sacrifice.
+- Auto mode makes creative decisions with no creative intent. Taking manual control isn't a flex, it's authorship.
+- The back screen lies about exposure. The histogram doesn't. (Lesson six.)
+</Recap>
+
+<Books>
+Bryan Peterson's *Understanding Exposure* opens with the same argument — that exposure is a creative act, not a technical chore — and it's worth reading in full as you work through Act I.
+</Books>

@@ -1,0 +1,73 @@
+Aperture and shutter control how much light reaches the sensor. ISO is different — the light has already been captured. ISO decides how much to *amplify* the signal afterward.
+
+That distinction is why ISO is the corner of the triangle you touch last.
+
+## Gain, not sensitivity
+
+The common explanation — "ISO makes the sensor more sensitive" — is wrong in a way that leads to bad decisions. The sensor's sensitivity is fixed at the factory. ISO is **gain**: an amplifier turning up whatever signal (and noise) the sensor collected.
+
+If you've ever cranked the volume on a quiet, hissy recording, you already understand ISO completely. The hiss was always there; amplification just made it audible. Underexposed footage brightened by high ISO — or brightened later in post, same thing — is a quiet recording with the volume maxed.
+
+- **Base/native ISO** (usually 100–200 stills, often 800 in log): the cleanest the camera gets. Signal at its natural level.
+- **Mid ISOs** (400–1600 on modern sensors): entirely usable. Don't fear them.
+- **High ISOs** (6400+): noise becomes texture, then becomes the subject. Color noise, blotchy shadows, smeared detail from noise reduction.
+
+<KeyIdea>
+Noise doesn't come from high ISO. It comes from *not enough light*. High ISO is just the messenger — the fix is never "avoid ISO," it's "get more light": open the aperture, slow the shutter, add a lamp, move to the window.
+</KeyIdea>
+
+## The order of operations
+
+Manual shooting has a natural priority order, and ISO goes last:
+
+1. **Shutter** — locked by the 180° rule (video) or your motion intent (stills).
+2. **Aperture** — chosen for depth of field, your attention-director.
+3. **ISO** — whatever's left to make exposure correct. It's the slack variable, the `padding` of the triangle.
+
+Two situational notes worth knowing early:
+
+- **A bit of noise beats any motion blur you didn't choose.** Given the choice between ISO 3200 and dropping to a smeary 1/15 shutter, take the noise. Noise is honest; accidental blur is broken.
+- **Dual native ISO:** many modern sensors (including Sony and Fuji bodies in log) have a *second* clean gain point — e.g., 800 and 2500. Between them can be noisier than jumping to the upper one. Check your model; it changes low-light strategy completely.
+
+And a habit to avoid: leaving auto-ISO on in manual mode without noticing. It silently turns your "manual" exposure into the camera's opinion again. Auto-ISO is a legitimate tool (with a max limit set), but know when it's on.
+
+<CameraTabs>
+<Camera system="iphone">
+- In **Blackmagic Camera**, tap the ISO readout to control it. The iPhone's base is low (ISO 20–64 depending on model) — in daylight, park it there.
+- Phone sensors are tiny, which means less total light collected, which means noise arrives *much* earlier than on the Sony/Fuji crowd. ISO 800 on an iPhone looks like ISO 6400 on an APS-C camera. Low light is genuinely the iPhone's weakest event — lean on the fixes that add light (windows, lamps, practicals from Act V) rather than gain.
+- Watch out for the stock app's **Night Mode**: it's a multi-second computational exposure stack, great for static photos, useless for video and motion. Know which tool you're holding.
+</Camera>
+<Camera system="sony">
+- ISO lives on the control wheel's right button (or a dedicated dial position). In **M** mode with stills, set it deliberately; watch the viewfinder brightness and meter respond.
+- **Auto ISO** is respectable on Sony: in **Exposure/Color → ISO**, you can set **ISO AUTO** with a min/max range. Setting max to 6400 on recent bodies is a reasonable safety net for run-and-gun.
+- If you shoot **S-Log3** later (Act IV), your base ISO becomes 800 — that's the profile's native gain, not a mistake. Many Sony bodies have dual base ISO in log; the second point varies by model (a7 IV: 800/3200 in S-Log3). Learn your body's pair.
+- Noise reduction settings (**Long Exposure NR**, **High ISO NR**) apply to JPEGs, not RAW. Shooting RAW? They mostly don't matter.
+</Camera>
+<Camera system="fujifilm">
+- Your **ISO dial** is on the top plate (X-T5) or a function of the command dial (X-S20). Same physical philosophy: off **A** means it's your decision.
+- Fuji's APS-C sensors hold up well through ISO 1600–3200, and Fuji's fine-grain noise is famously film-flattering — some shooters *add* Fuji's *Grain Effect* simulation on top. Don't fear 1600.
+- **F-Log** (Act IV) sets base ISO to 640; **F-Log2** to 1250. Again: profile-native gain, not underexposure paranoia.
+- Auto-ISO on Fuji is excellent: three configurable presets (**ISO A1/A2/A3**), each with its own max ISO and minimum shutter speed. Set A1 to max 3200 / min shutter 1/125 as a daylight walkaround preset.
+</Camera>
+</CameraTabs>
+
+<Drill>
+**Find your ceiling.** Tonight, indoors with normal room lighting:
+
+1. Set the 180° shutter (1/50) and your widest aperture. Now walk ISO up from base — 400, 800, 1600, 3200, 6400 — shooting a 5-second clip or a still of the same subject at each. Include a dark shadow area in frame; noise lives in shadows.
+2. Review at 100% zoom, on the biggest screen you have. Find *your* line — the ISO where you stop being comfortable.
+3. Then the real lesson: turn on one extra lamp near the subject and reshoot at one stop lower ISO. Compare. That lamp just bought what no setting could.
+
+You now know your camera's ceiling — a number you'll use every time light gets scarce.
+</Drill>
+
+<Recap>
+- ISO is gain — amplification after capture, volume knob on a recorded signal. Noise is the sound of not enough light.
+- Priority order: shutter (motion intent) → aperture (depth intent) → ISO (whatever's left).
+- Small noise beats accidental blur. Dual native ISO changes the math — learn your body's pair.
+- The real fix for high ISO is always more light, not a lower number.
+</Recap>
+
+<Books>
+Peterson's *Understanding Exposure* calls ISO the "quantity of light workers" — dated metaphor, sound priorities. For sensor-level truth, Blain Brown's chapter on sensors and exposure in *Cinematography: Theory and Practice* is the adult version.
+</Books>

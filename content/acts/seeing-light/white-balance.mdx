@@ -1,0 +1,83 @@
+Light has a color. Your brain edits it out; your camera records it faithfully. Managing that gap is white balance — the last fundamental of Act I, and secretly the first lesson in color grading.
+
+## Every light source is biased
+
+Point a camera at a "white" wall under different lights and the wall comes back orange (candle), yellow-ish (household bulb), neutral (midday sun), or blue (shade under open sky). The bias is described by **color temperature** in Kelvin:
+
+| Source | Kelvin | Bias |
+|--------|--------|------|
+| Candle flame | ~1,900K | deep orange |
+| Tungsten bulb | ~2,700–3,200K | warm |
+| Golden hour sun | ~3,500K | warm gold |
+| Midday daylight | ~5,600K | neutral |
+| Overcast sky | ~6,500K | cool |
+| Open shade / blue sky | 7,000K+ | blue |
+
+(The scale runs backwards from intuition — *lower* Kelvin is warmer — because it describes a heated ideal body: things glow red before they glow blue-white. A quirk of physics; memorize it and move on.)
+
+Your brain performs automatic white balance constantly — a white shirt looks white to you in candlelight *and* shade. That's why you can't see the color of light without training. This lesson is that training.
+
+## What the setting actually does
+
+The **white balance setting tells the camera what light it's under**, so it can apply the opposite correction. Set 3200K under tungsten light → the camera cools the image until whites are white. Set 5600K in daylight → neutral. Simple.
+
+The interesting part is *mismatching on purpose*:
+
+- Shoot daylight with WB set to ~4,300K and the image cools toward melancholy blue.
+- Shoot a tungsten-lit room at 5,600K and everything glows amber and cozy.
+- Golden hour "corrected" to neutral loses the gold — which is why auto WB, whose whole job is neutralizing, is the enemy of golden hour. It files the magic off.
+
+<KeyIdea>
+White balance is not about accuracy — it's about intent. Neutral is just one choice. The warmth of a lamp-lit room or the blue of dusk is *information about the scene's feeling*, and auto WB deletes it. Cinematographers set color temperature the way they set exposure: deliberately.
+</KeyIdea>
+
+## Why auto WB is banned for video
+
+For stills in RAW, white balance is metadata — fully adjustable later, so auto WB is merely lazy, not destructive. For video, two problems:
+
+1. It's (mostly) **baked in**. Non-RAW video commits the correction to the pixels. Fixing bad WB in the grade costs quality, and fixing *mixed* WB is misery.
+2. It **drifts mid-shot**. Pan from window to lamp and auto WB visibly re-decides, shifting the whole frame's color while recording. Unfixable, and it screams amateur.
+
+The rule: **lock white balance before rolling.** Use a preset (Daylight/Tungsten), dial Kelvin directly, or — most accurate — do a **custom white balance** off something neutral (a white card, or gray card in a pinch) in your actual light.
+
+One more scenario to recognize: **mixed lighting** — a room with warm lamps *and* blue window light. No single WB can neutralize both; whichever you choose, the other source keeps its cast. Beginners fight this; cinematographers *use* it — warm interior against cool exterior is one of the oldest, prettiest contrasts in film (you'll build it deliberately in Act V).
+
+<CameraTabs>
+<Camera system="iphone">
+- Stock Camera app: no white balance control at all — auto only, and it drifts. One more reason video happens in **Blackmagic Camera**: tap the **WB** readout, dial Kelvin directly, and it stays put. There's also a **tint** axis (green–magenta) for fluorescent-ish sources.
+- Use the presets as anchors: Daylight 5600K, Tungsten 3200K, then nudge by eye on a white object in frame.
+- Auto-WB drift is *very* visible in iPhone footage of mixed-light rooms — test it once: pan slowly from a lamp to a window in the stock app, then repeat in Blackmagic with locked WB. The comparison will convert you permanently.
+- Stills in the stock app are fine — they're computational and adjustable enough after the fact. This lesson's law is about video.
+</Camera>
+<Camera system="sony">
+- **Exposure/Color → White Balance**. The list: AWB, Daylight, Shade, Cloudy, Incandescent, fluorescents, **C.Temp/Filter** (direct Kelvin — your main tool), and **Custom 1–3**.
+- Custom WB: select **Custom Setup**, fill the circle with a white/gray card under your scene's light, press the shutter — Sony stores the measurement to a Custom slot. Do this once in any tricky location and forget about it.
+- Assign WB to a custom button (**Setup → Operation Customize**) — you'll change it at every location change, and menu-diving gets old immediately.
+- Sony's AWB also has **Priority Set in AWB** (Standard/Ambience/White) for stills; *Ambience* preserves some warmth from tungsten. Nice for photos; still lock manually for video.
+</Camera>
+<Camera system="fujifilm">
+- **Shooting menu → White Balance**: AWB, presets, direct **Kelvin entry (K)**, and **Custom 1–3** measured off a white card (point at the card, press shutter — done).
+- Fuji AWB has flavors: **AWB**, **White Priority** (kills tungsten warmth), **Ambience Priority** (keeps it). Ambience Priority is the least-destructive auto for casual stills.
+- Each white balance also has a fine-tune grid (R–B / G–M axes) — this **WB Shift** is a micro-grade baked into your look, and it's a big part of how people push Fuji film-simulation recipes around. A touch toward red+weak magenta warms skin gently.
+- For video: set **K** directly or use a Custom measurement, exactly as the law demands. Film sims + locked WB + 180° shutter is already a *look* — you're closer to Act IV than you think.
+</Camera>
+</CameraTabs>
+
+<Drill>
+**The color of your day.** A seeing exercise more than a shooting one:
+
+1. Across one day, shoot the same neutral object (white mug, gray wall) in five lights: morning window, midday outdoors, open shade, evening lamp, and screen-light at night — with WB locked at **5600K for all five**. Line them up. That color shift is what your brain has been hiding from you your whole life.
+2. Golden hour test: shoot the sunset scene twice — once on auto WB, once locked at 5600K. Watch auto quietly launder the gold out.
+3. Find a mixed-light scene (lamp + window) and shoot it at 3200K, then 5600K. Notice you can choose *which* source feels neutral — and that the other one becomes the accent. That choice is a grade you made in-camera.
+</Drill>
+
+<Recap>
+- Light has color, measured in Kelvin: low = warm, high = cool. Your brain auto-corrects; your camera doesn't.
+- The WB setting declares what light you're under. Matching it neutralizes; mismatching it is a legitimate creative move.
+- Auto WB is fine for RAW stills, banned for video: it bakes in, and it drifts mid-shot. Lock before rolling.
+- Mixed lighting can't be "fixed" — it can be *composed*. Warm vs. cool is a classic for a reason.
+</Recap>
+
+<Books>
+John Alton's *Painting with Light* treats light's color as a dramatic ingredient half a century before digital WB existed. And congratulations — Act I is fully in your hands now. Act II stops asking *how bright* and starts asking *what goes in the frame*.
+</Books>

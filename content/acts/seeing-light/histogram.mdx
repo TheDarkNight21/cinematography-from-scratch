@@ -1,0 +1,79 @@
+Lesson one planted a suspicion: the screen lies. Sunlight glare, screen brightness, your adapted eyes — all of them conspire to make you misjudge exposure at the worst moments. Professionals don't argue with the screen. They read instruments.
+
+This lesson is your instrument rating.
+
+## The histogram: exposure as data
+
+The **histogram** is a bar chart of your image's tones: horizontal axis runs from pure black (left) to pure white (right); the height at each point shows how many pixels live at that brightness. That's the whole thing. No aesthetics, no opinion — a distribution.
+
+Reading it takes about a day to learn and pays forever:
+
+- **Bulk of the mountain left of center:** a dark image. Correct for night; a mistake at noon.
+- **Bulk right of center:** bright. Correct for snow; wrong for a moody portrait.
+- **Slammed against the left wall:** shadows have gone to pure black — **crushed**. Detail unrecoverable.
+- **Slammed against the right wall:** highlights have gone to pure white — **clipped**. And this one is the emergency.
+
+There is no "correct" histogram shape — a foggy scene bunches in the middle, a neon night splits to the edges. The histogram doesn't tell you what's right. It tells you *what's true*, and whether your intent matches reality.
+
+## Why highlights are the emergency
+
+Digital sensors fail asymmetrically:
+
+- **Shadows** hold recoverable detail. Underexpose a modern sensor by two stops and much of it comes back in post, noisier but present.
+- **Clipped highlights are gone.** When a pixel hits maximum, the data ceases to exist. No slider brings back the sky, the window, or the sheen on a face. Film degraded gracefully into bright; digital hits a wall.
+
+<KeyIdea>
+Protect the highlights. When forced to sacrifice one end of the histogram, sacrifice shadows — they degrade; highlights *vanish*. This single bias explains half of all professional exposure behavior, including why log profiles exist.
+</KeyIdea>
+
+The refinement of this idea is **ETTR** — expose to the right: push exposure as bright as possible *without* clipping anything that matters, maximizing signal, then bring it down in post. It's the exposure version of maximizing signal-to-noise before quantization. You don't need to practice ETTR formally yet; you do need its instinct — brightness you chose is cheap to remove, brightness you clipped is impossible to restore.
+
+## Zebras: clipping as an overlay
+
+The histogram summarizes the whole frame; **zebras** show you *where* the problem is. Animated diagonal stripes appear on any area brighter than a threshold you set:
+
+- **Zebras at 100%+:** stripes = actual clipping. The "you are losing data here" alarm. If stripes are on a lamp filament or the sun itself, fine — some things are supposed to clip. If they're crawling across a face or sky you care about, pull exposure down until they retreat.
+- **Zebras at ~70%:** a different trick — properly exposed skin highlights sit near 70%, so set the threshold there, point at a face, and adjust exposure until stripes just kiss the skin. A light meter for faces, built into your viewfinder.
+
+(**False color** — the full heat-map version of this idea — lives on cinema cameras and iPhone apps; you'll meet it properly when exposing log in Act IV.)
+
+Habit to build now: histogram or zebras visible *while shooting*, always. Not in review afterward — while the decision is still cheap.
+
+<CameraTabs>
+<Camera system="iphone">
+- **Blackmagic Camera** has the full instrument panel: histogram (bottom of screen), **zebras** (Settings → Monitoring → Zebra, set 100%), and even **false color**. Turn the histogram on and leave it on forever.
+- Try false color once today: skin should read green-ish (around middle), clipping reads red. It's the fastest exposure-reading skill transfer in this course.
+- The stock Camera app offers none of this — the closest is watching for washed-out areas by eye, which is exactly the guessing this lesson retires. If you shoot stock-app video in tricky light, use tap-AE-lock and err darker.
+- Reality check: the iPhone's HDR pipeline (stills) auto-brackets and merges, hiding some clipping from you. In Blackmagic Camera you're seeing the true single-exposure sensor behavior — that's the one to learn on.
+</Camera>
+<Camera system="sony">
+- Histogram in the viewfinder: press **DISP** until it appears (enable which overlays DISP cycles through in **Setup → DISP (Screen Disp Set)** — check *Histogram*).
+- **Zebras:** **Exposure/Color → Zebra Display** → On, **Zebra Level** → Custom. Set **100+** for clipping patrol. Sony also lets you save a second profile at 70 for skin — switching between them is a two-tap operation once memorized.
+- Blinking-highlights playback: in image review, overexposed areas blink black/white ("blinkies") — a post-shot safety net, but the goal is catching it pre-shot.
+- Note: the histogram reads the *processed* preview (with your picture profile applied), not RAW — RAW retains slightly more headroom than the histogram implies. The discipline stays the same.
+</Camera>
+<Camera system="fujifilm">
+- Press **DISP/BACK** until the histogram overlay appears. On most bodies you can also assign a function button to a large **RGB histogram + blinking clipping** view — do this (Set Up → Button/Dial Setting → Function).
+- **Zebras** arrived for video: **Movie Setting → Zebra Setting**, threshold via **Zebra Level** (set 100 for clipping; Fuji's scale allows 50–100). For stills, rely on the histogram and the blinking-highlight review.
+- Fuji tip: film simulations bake contrast into the preview — Velvia will show clipping earlier than the RAW actually clips. If you shoot RAW + sims, the histogram is conservative; if you shoot straight to JPEG/video with a sim, the histogram is exactly the truth. Know which game you're playing.
+</Camera>
+</CameraTabs>
+
+<Drill>
+**Fly instruments only.** Today's shooting rule: you may not judge exposure by how the image looks. Instruments only.
+
+1. Set up zebras at 100 and the live histogram. Shoot ten scenes — including at least one against a bright window and one at night — exposing purely by histogram shape and zebra behavior. Decide *before* each shot which end of the histogram you're protecting, and say it out loud.
+2. Deliberately clip one shot (let zebras swallow a window) and crush another (night scene, histogram against the left wall). At home, try to rescue both in any editor. Watch the shadows come back gritty. Watch the highlights not come back at all.
+3. From today: histogram stays on-screen permanently. It stops feeling like clutter within a week.
+</Drill>
+
+<Recap>
+- The histogram is the tonal distribution — the objective truth the screen can't give you. There's no correct shape, only *your intent vs. reality*.
+- Digital fails asymmetrically: shadows degrade, highlights vanish. Protect the highlights.
+- Zebras at 100 = live clipping alarm; zebras at 70 = a skin-exposure meter. One of them should always be on.
+- Instruments while shooting, not regret while editing.
+</Recap>
+
+<Books>
+Van Hurkman's *Color Correction Handbook* opens with reading scopes — waveform and histogram — because grading starts where this lesson does: trusting data over perception. Act IV will feel familiar because of today.
+</Books>
