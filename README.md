@@ -9,7 +9,7 @@ For anyone who has ever looked at their own photos and known they should have co
 
 ## How to use the platform
 
-**1 · Follow the path.** Seven acts, 38 lessons: *Seeing Light → The Frame → Motion → Log & Color → Light → The Edit & Sound → Ship It*. Acts I–II (13 lessons) are fully written; the rest are outlined and in development. Every lesson runs the same loop:
+**1 · Follow the path.** Seven acts, 38 lessons: *Seeing Light → The Frame → Motion → Log & Color → Light → The Edit & Sound → Ship It*. Acts I–II and IV (19 lessons) are fully written; the rest are outlined and in development. Every lesson runs the same loop:
 
 > **Learn the concept → set it on YOUR camera → go shoot the drill.**
 
@@ -34,7 +34,7 @@ Then just talk to it:
 | Say | What happens |
 |-----|--------------|
 | `quiz me` / `where should I start?` | Placement quiz — a few questions, one at a time, then it routes you to your starting lesson |
-| `quiz me on act one` | Mastery quiz for an act (Acts I–II live now) |
+| `quiz me on act one` | Mastery quiz for an act (Acts I–II and IV live now) |
 | `review my drill` | Describe or share your drill shots; get coached against that drill's rubric — what works, the one biggest fix, a re-shoot challenge |
 | `critique my grade` + paste | In the Grade Lab, hit **Copy grade report** and paste it — the tutor knows the pipeline and coaches you without spoiling the answer |
 | any concept question | Answered from the actual lessons, with the lesson cited |
@@ -58,6 +58,12 @@ The tutor won't dump answer keys, and it won't reveal Grade Lab targets unless y
 | **One location, three frames** — recompose (not crop) 16:9 / 2.39 / 9:16 | II.04 Aspect Ratios |
 | **Build the ladder** — WS→ECU on a face + lens-height power test | II.05 Framing People |
 | **One scene, five frames** — wide/medium/close/detail/movement, cut to 60s | II.06 One Scene, Five Frames |
+| **Meet the negative** — same scene standard vs log; grade both, watch the window return | IV.01 What Log Actually Is |
+| **Profile triptych** — cooked / cinematic middle / log with the full setup checklist | IV.02 Picture Profiles |
+| **Find the floor** — log exposure ladder −2..+2, grade all five, find where your camera breaks | IV.03 Exposing Log |
+| **Translate, then abuse the translator** — conversion LUT on good, starved, and unbalanced clips | IV.04 LUTs |
+| **Earn a print** — 90+ on all three Grade Lab exercises, then grade your own log clip | IV.05 Grading Fundamentals |
+| **One look, five frames** — one graded look enforced across an Act II coverage set | IV.06 Building a Look |
 | **The Grade Lab** — three grading negatives: WB rescue, log-to-life, golden hour | [/lab](https://thedarknight21.github.io/cinematography-from-scratch/lab/) |
 
 ## The canon

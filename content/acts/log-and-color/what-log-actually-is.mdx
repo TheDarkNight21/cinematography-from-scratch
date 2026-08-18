@@ -1,0 +1,93 @@
+This is the act everyone wants to skip to, so let's honor the impulse by doing it properly. Log is the most mystified word in amateur filmmaking — spoken like a spell, sold in LUT packs, blamed for gray footage. Underneath the mystique it's one idea, and you already own every concept needed to understand it. This lesson is that idea, slowly.
+
+## Your camera has been cooking for you
+
+Everything you've shot so far — standard profile, film simulation, whatever your camera calls "normal" — is a *finished dish*. Between the sensor and the memory card, the camera applies contrast, saturation, sharpening, a display-ready brightness curve, and then throws away everything that didn't fit. The result looks good immediately because it was cooked to be looked at immediately.
+
+Cooking is destructive. Salt goes in, salt doesn't come out. When the standard profile decides the sky is white and the shadows are black, that decision is baked into the file, and Act I taught you exactly what that means: clipped is *gone*.
+
+The sensor itself saw more. A modern sensor captures 12–15 stops of scene brightness — remember dynamic range from lesson one — but the finished, display-ready file has room for far fewer. Something must decide which stops survive. The standard profile decides *at the moment you press record*, permanently.
+
+**Log is the camera declining to decide.** Instead of cooking the image, it packs as much of the sensor's dynamic range as possible into the file, evenly, and leaves the cooking to you, later, in the grade.
+
+## The problem: a display curve wastes the container
+
+Here's the mechanic, and it's worth two minutes of actual attention because it explains every log behavior you'll ever see.
+
+A video file stores each pixel's brightness as a number in a fixed range — think of it as 0% to 100% of the signal. The question is how to map *scene brightness*, which spans fifteen stops, onto that little container. The standard answer is a **display curve** (Rec.709 is the standard's name — the same "709" you'll meet on every LUT and monitor from now on): a mapping designed so the file looks correct on a screen *right now*, no grading required.
+
+<Figure
+  src="/diagrams/log-curve.svg"
+  alt="Graph of recorded signal versus scene brightness in stops from middle gray. The Rec.709 display curve rises steeply and hits 100% signal at about 2.5 stops above middle gray, clipping everything brighter. The S-Log3 curve is a nearly straight diagonal that records from 8 stops below middle gray to almost 8 stops above before reaching 100%."
+  caption="The actual transfer curves, plotted from their published maths. Rec.709 spends its signal range fast and hits the ceiling 2.5 stops above middle gray — everything brighter clips. S-Log3 is nearly a straight line on this stops axis: that straightness is the whole trick."
+/>
+
+Look at where the dashed display curve hits the ceiling: about **2.5 stops above middle gray**, everything brighter is 100% — clipped. The bright window, the sky, the sun on a face: the display curve throws them away not because the sensor missed them but because the *encoding* had no room. That steep ramp is also where all the container's precision goes:
+
+<Figure
+  src="/diagrams/log-stops.svg"
+  alt="Two horizontal bars showing how much of the recorded signal range each stop of scene light occupies. In the Rec.709 bar, the top two and a half stops consume most of the width while the bottom stops are compressed into slivers. In the S-Log3 bar, roughly sixteen stops each occupy a similar-width cell."
+  caption="The same two curves, read as real estate. Rec.709 hands most of the file to its top two and a half stops and squeezes the shadows into slivers. S-Log3 gives every stop a similar-sized cell — which is why it can afford to record fifteen of them."
+/>
+
+**Log** — short for *logarithmic* — flattens that mapping so every stop of scene light gets roughly the **same slice of the signal range**. Stops are already a logarithmic idea (each one is a doubling — Act I again), so a logarithmic curve is the natural way to store them evenly. The result: instead of 2.5 stops of highlight room, S-Log3 records almost 8 stops above middle gray before clipping. The histogram lesson's emergency — vanishing highlights — just got five extra stops of margin.
+
+## Why it looks flat (on purpose)
+
+Now the famous washed-out look explains itself. Play a log file on a normal screen and the screen assumes it's display-ready. But log put the scene's deep shadows well *above* zero signal (look at the left side of the curve — S-Log3 never touches the floor) and its bright highlights well below 100%. The screen dutifully shows that: blacks floating gray, highlights dim, colors drained, contrast gone.
+
+Nothing is missing. The image isn't degraded — it's *dense*. Every one of those gray-looking pixels is a precise record of a scene brightness that a display curve would have crushed or clipped. Grading (lessons five and six) is the act of unpacking it: putting blacks back down, rebuilding contrast, reviving color — *your* way, with the full fifteen stops still on the table.
+
+<KeyIdea>
+Log is not a look — it's storage. The standard profile spends the file making the image pretty *now*; log spends the file preserving the scene for *later*. Flat isn't broken. Flat is what a full container looks like before you pour it out.
+</KeyIdea>
+
+The film-days analogy is exact enough to keep: log footage is a **negative**. Nobody hung negatives on the wall — orange, inverted, illegible — but every print ever made came from one, because the negative held everything. (Camera makers even publish where things sit on their curves: on Sony's S-Log3, middle gray records at 41% and skin around 50 — numbers that will matter enormously when we expose the stuff next.)
+
+## What log costs you
+
+Log is a trade, not an upgrade, and this course doesn't do magic bullets:
+
+- **It's mandatory homework.** Log footage *must* be graded — every clip, every time. Standard-profile footage is finished the moment you stop recording. If a project ships tonight, log was the wrong choice tonight.
+- **It needs a bigger bucket: 10-bit.** Spreading fifteen stops across the signal means each stop gets fewer distinct values. In an 8-bit recording (256 brightness levels per channel), log leaves so few levels per stop that stretching them back out in the grade tears visible steps into skies and skin — **banding**. 10-bit (1,024 levels) is where log stops being fragile. Check what your camera records internally before trusting log with anything that matters; the next lesson does this per system.
+- **It punishes sloppy exposure.** The shadows sit in the noisiest part of the sensor's signal and the grade *will* lift them into view. Underexposed log falls apart in a way underexposed standard footage hides. This is so important it gets its own lesson.
+- **It isn't raw.** Raw is the sensor data itself — white balance and everything still liquid. Log is a developed *encoding* of that data: WB and ISO are baked in at record time (one more reason Act I's white balance law never stops applying). Log is the practical middle: negative-like latitude, normal-file convenience.
+
+<CameraTabs>
+<Camera system="iphone">
+- **iPhone 15 Pro and newer:** you have real log — **Apple Log**, and it's excellent. Stock Camera: **Settings → Camera → Formats → Apple ProRes on, Color Space → Log** (ProRes is the 10-bit-plus container it rides in; heavy files — 4K wants an external USB-C SSD). In **Blackmagic Camera**: Record settings → toggle Apple Log. Shoot one clip today just to *see* the flatness.
+- **Non-Pro or older iPhone:** no log, and that's genuinely fine — the phone's HDR pipeline is already doing aggressive highlight-rescue for you, invisibly. Don't chase "flat-look" profile hacks that just lower contrast on an 8-bit file: that's the cost of log with none of the benefit. Your Act IV is fully learnable in the Grade Lab and on the grading lessons — the *skills* transfer the day you touch a log camera.
+- Apple publishes an official Apple Log conversion LUT (you'll want it by lesson four).
+</Camera>
+<Camera system="sony">
+- Sony's log is **S-Log3**, hiding inside the **Picture Profile** system (**Exposure/Color → Color/Tone → Picture Profile**) — the full tour is next lesson. For today, select **PP8** and point the camera at your room: that gray, lifted image is S-Log3 looking exactly as it should.
+- The recording format matters as much as the profile: recent bodies (a7 IV, FX30, FX3, a7S III) record **10-bit 4:2:2** internally — log's happy place. Older bodies (a6400, a7 III) offer S-Log in **8-bit** only; it works, but it's the banding-prone version — expose carefully and grade gently, or prefer a milder profile until you upgrade. Know which camera you're holding.
+- The monitor showing you gray soup while you shoot has a fix — **Gamma Display Assist** — covered with exposure in lesson three.
+</Camera>
+<Camera system="fujifilm">
+- Fuji's log is **F-Log** (X-T3/X-T4 generation, base ISO 640) and the wider-range **F-Log2** (X-H2S/X-H2/X-T5 and newer). Find it in **Movie Setting → F-Log/HLG Recording**. Select it, frame your room, and meet the flatness in person.
+- The same generation that brought F-Log brought **10-bit internal** recording (H.265) — turn it on when you turn log on; they're a package deal.
+- **Movie Setting → F-Log View Assist** shows you a corrected preview while recording flat — leave it off for today's drill (you want to *see* the negative), then on forever after.
+- Perspective: Fuji's film simulations are the *opposite* philosophy — gorgeous cooking, zero homework — and **Eterna** in particular is a legitimate cinematic middle path. Next lesson is about choosing between them honestly.
+</Camera>
+</CameraTabs>
+
+<Drill>
+**Meet the negative.** No log camera? Skip to step 3 — it's the same lesson through the Lab.
+
+1. Same scene, high contrast (interior with a bright window is perfect), locked framing. Shoot it twice: standard profile, then log. Pull up the **histogram** on each — watch the log histogram huddle in the middle where the standard one slams both walls. That huddle is fifteen stops fitting in the container.
+2. Bring both into any editor. Add contrast and saturation to the *standard* clip until the window detail is obviously gone — try to bring it back. Now grade the log clip by feel: blacks down, contrast up, saturation up. Watch the window *return*. That difference is the entire argument for this act.
+3. Open the [Grade Lab](/lab) and load **Log to Life** — a real flat image whose grade is hidden inside it. Don't chase the score yet; just move the blacks and contrast sliders and watch a Paris night come out of the gray. You're developing a negative. Lessons five and six teach you to do it in order.
+</Drill>
+
+<Recap>
+- A standard profile cooks the image at record time — display-ready, and destructive. Clipped is gone.
+- A display curve (Rec.709) clips about 2.5 stops above middle gray and spends most of the file on its top stops. Log spreads the signal evenly, storing 14–15 stops.
+- Log looks flat because it's storage, not a look — a negative awaiting development, not a broken image.
+- The costs are real: mandatory grading, 10-bit strongly preferred, and zero mercy for underexposure.
+- Log bakes in WB and ISO — it's not raw. Act I discipline still governs.
+</Recap>
+
+<Books>
+Brown's *Cinematography: Theory and Practice* walks through linear, gamma, and log encodings with the patience of someone who has watched a thousand students' eyes glaze — his chapters on it are the deep version of this lesson's two figures. Van Hurkman's *Color Correction Handbook* is waiting for you three lessons from now.
+</Books>

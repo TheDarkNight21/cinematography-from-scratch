@@ -1,0 +1,83 @@
+Everything in this act so far has been preparation: you understand the negative, you shot it in the right profile, exposed it generously, and translated it with a conversion LUT. Now the craft itself — **grading**, the part you do with your hands. This is the longest lesson in the act because it's the one that's a skill rather than a fact, and the good news is enormous: the skill is mostly *doing four things in the right order and resisting the fifth until you've done the four.*
+
+## The room: Resolve, scopes, and one clip
+
+The industry grades in **DaVinci Resolve**, and the full version of the industry tool is free — download it, drag in a log clip from your drills, and open the **Color** page. (Any editor with color tools can follow along — the controls travel — but Resolve is where the vocabulary lives and it costs nothing. There's no gear excuse in this act at all.)
+
+Two panes matter today. The image, obviously. And under **Workspace → Video Scopes**: the **waveform** — the instrument from the exposing lesson, now full-sized. Brightness of every pixel, plotted column by column: left edge of the scope is the left edge of your frame; height is level, 0 at black, 100% at white (Resolve's scale reads 0–1023 — same thing, 10-bit units). The histogram told you *how much* of the image sat at each level; the waveform tells you *what*. That window you protected is now a visible plateau near the top; the face you exposed to 50 is a readable band mid-scope. Grading by eye lies for all the reasons Act I catalogued — your adapted vision, the room's light, the monitor's mood. The waveform doesn't. Grade with it visible, always.
+
+## The order of operations
+
+Here is the spine of the lesson, the sequence professionals run on every single shot. Not because ritual is holy — because each step *changes what the next step needs*, so doing them backwards means redoing them. You've already met the first move:
+
+**0. Normalize.** Conversion LUT or Color Space Transform — last lesson's translation, applied first so you're judging a real image on a real display curve, not squinting through the fog of raw log. (Exposure rescues, when needed, go *before* this step — you learned why when you abused the translator.)
+
+**1. Exposure.** Set overall brightness. One question, answered with the waveform: *where does the image's anchor live?* Faces near 50–60%. Your generous log exposure comes down to intention here — this is where "bright pulls down free" gets cashed in. Everything after this assumes brightness is settled; touch it last-minute and you'll revisit every other decision.
+
+**2. Contrast and blacks.** The structural step: put the floor in, then set the ceiling-to-floor stretch. Blacks down until the waveform's bottom *just* touches black on the deepest shadows — floating blacks are the log giveaway, milky and cheap-looking; crushed blacks are Act I's clipping, self-inflicted in post. Then contrast until the image has bones. Watch the waveform stretch to fill its range: you are literally reversing the packing from the first lesson's figure — unpacking storage back into presentation.
+
+**3. Balance.** White balance, in post: neutralize any cast so whites read white and skin reads human. The temperature/tint controls here are the same axes as your camera's WB — Act I's color-of-light lesson, replayed on the other side of the lens. Why *after* contrast? Because a cast hides in flat footage — stretch the image first and the color error stands up where you can see it to kill it. (Deliberate warmth is welcome — but that's step 5's decision, made on purpose, not a cast you failed to notice.)
+
+**4. Saturation.** Only now. Bring color up until it looks like life, then stop. The classic beginner mistake — the Lab is built to catch you doing it — is reaching for saturation *first*, because gray footage seems to be begging for color. But saturation multiplies whatever chroma is present: crank it on an unbalanced, flat image and the cast blooms, noise gets a paint job, and skin goes radioactive while the image somehow still looks flat. Structure first, then color arrives almost by itself — you'll be shocked how little saturation a contrasty, balanced image needs.
+
+**5. Creative — and stop.** The look: a nudge of warmth, cooled shadows, a favorite creative LUT now landing on footage that's actually ready for it. Lesson six is entirely about this step. Today's version of the look is: restraint. Steps 1–4 make footage *correct*; correct already reads as professional.
+
+<KeyIdea>
+Exposure → contrast/blacks → balance → saturation, and creative only after all four. The order isn't style — it's dependency. Every step changes what the next one needs, and saturation-first is the signature move of footage that stays flat-looking no matter how loud its colors get.
+</KeyIdea>
+
+## The three-way wheels (in passing, for now)
+
+Resolve's signature control is the trio of color wheels — **Lift, Gamma, Gain**: shadows, midtones, highlights, each with a color trim and a brightness ring. Everything in the order of operations maps onto them: blacks live in Lift, exposure mostly in Gamma and Gain, a cast is killed by pushing the wheels *away* from its color in the region it infects (blue-ish shadows → Lift toward orange). Tonal-zone control is also the doorway to looks — warm highlights and cool shadows is wheels territory, next lesson. Today you can go far with the flat controls (exposure/contrast/temperature/saturation sliders) alone; meet the wheels, push them around, undo, and don't let them intimidate you. They're the same four steps, wearing three hats.
+
+Two more habits that mark a grader over a filter-user:
+
+- **Match before you style.** Multi-shot scene? Run steps 1–4 on each shot until they *match* — same blacks, same skin level on the waveform, same neutrality — before any look touches any of them. A consistent plain grade beats a flashy inconsistent one so hard it isn't a competition. (Your Act II five-frame discipline — matched light, locked WB — was you pre-paying this bill at the shoot.)
+- **Walk away, come back.** Your eyes adapt to a grade within minutes — the too-warm image starts looking neutral (Act I's WB lesson, happening to you in real time). Stand up, look out a window, return. Or flip to the ungraded original for two seconds. Colorists call fresh eyes the most expensive instrument in the room.
+
+## Practice, on rails
+
+Here's exactly why this course's [Grade Lab](/lab) exists: it's this lesson with the answer baked in. Each exercise is a real image that was *mathematically un-graded* — the flat version is the reference with a hidden grade run in reverse — so the target genuinely exists, the sliders are steps 1–4 (exposure, temp/tint, contrast, blacks, saturation), and the score tells you how close your order-of-operations discipline got you. Score 90+ and the Lab calls it a print; it's not being polite, it means you reconstructed the grade.
+
+And when the Lab's sliders feel small, that's by design — real grading has more controls, not different ideas. Every slider in the Lab is one of the steps above; Resolve just offers each step in four flavors.
+
+<CameraTabs>
+<Camera system="iphone">
+- Resolve runs free on iPad and desktop and eats iPhone footage happily — AirDrop your Apple Log clips over, conversion LUT or CST first (input: Apple Log), then the four steps with the waveform up.
+- Grading on the phone itself: the Photos app's video adjustments map roughly onto the four steps (Exposure, Contrast, Black Point — a gift! — Warmth/Tint, Saturation). Run them *in the order this lesson taught*, even there. Order is portable; software isn't.
+- Your display is a wildcard: True Tone and Night Shift quietly re-balance the screen — turn both off before judging color, and drop auto-brightness while you're at it. A $0 habit that outranks any accessory.
+- HDR footage from the stock app will look hotter on-device than anywhere else; judge levels by the scope, not the glow.
+</Camera>
+<Camera system="sony">
+- Feed Resolve your XAVC files straight — no transcoding needed on a modern machine. Normalize via CST (S-Gamut3.Cine/S-Log3 → Rec.709/Gamma 2.4) or Sony's LUT, then steps 1–4.
+- Cash in your exposure discipline: clips exposed to the 41/61 numbers need only a gentle pull-down at step 1, and your −2 disaster take from the exposure drill is now a teaching aid — grade it next to a good take and watch the shadows testify.
+- The waveform in Resolve is the instrument your camera body lacked — get fluent here and your in-camera zebras become *predictions* of what the scope will show. That loop closing is what "exposing for the grade" means.
+- Set project color management to manual while learning (default settings are fine) — auto color management is convenient exactly until it does a step you didn't know happened. Learn the translation by doing it; automate it later.
+</Camera>
+<Camera system="fujifilm">
+- F-Log clips: CST or Fuji's LUT first (match the curve — F-Log and F-Log2 have separate LUTs), then the four steps. Fuji's H.265 10-bit files may want "optimized media" on older laptops — generate it once, grade smoothly.
+- Instructive Fuji exercise: grade your F-Log clip through the four steps, then apply Fuji's F-Log→Eterna LUT to a copy of the same clip and compare. You'll see *their* colorists' step-5 choices — where they put blacks, how gently they treat saturation — and it's a masterclass in restraint, free.
+- If you shot the profile-triptych drill, pull the Eterna clip into the timeline too: your goal grading log is to *beat* it, not just reach it. Some days you won't. That's Eterna earning its place in the honest-answer system.
+- Same display warning as everyone: laptop auto-brightness off, judge by scopes.
+</Camera>
+</CameraTabs>
+
+<Drill>
+**Earn a print.** The Lab, then the real thing.
+
+1. Open the [Grade Lab](/lab) and run all three exercises *speaking the steps aloud* — "exposure… blacks down… contrast… balance… now saturation." Score 90+ on each: three prints. The log-to-life exercise is this entire act in one image; if saturation-first is still in your fingers, it's the one that will tattle.
+2. Copy the grade report (button's right there) and paste it to your tutor with "critique my grade" — it knows the pipeline and will coach without spoiling targets.
+3. Resolve: take the best log clip from your exposure-ladder drill and grade it through the full spine — normalize, four steps, stop before style. Waveform visible throughout. Export a frame; put it beside the camera's view-assist version. Yours should be *better* — chosen, not defaulted. If it isn't yet, the ladder takes reps, not talent.
+</Drill>
+
+<Recap>
+- Grade with instruments: the waveform is the histogram that also tells you *where*. Eyes adapt; scopes don't.
+- The spine: normalize, then exposure → contrast/blacks → balance → saturation → and only then creative. The order is dependency, not ritual.
+- Saturation-first is the signature beginner move — it amplifies casts and noise while the image stays flat. Structure first; color mostly arrives on its own.
+- Lift/Gamma/Gain are the same steps split by tonal zone — the doorway to looks.
+- Match shots with a plain correct grade before any look touches anything. Fresh eyes are an instrument; use the window.
+</Recap>
+
+<Books>
+This lesson is a compressed tour of the first third of Van Hurkman's *Color Correction Handbook* — the industry-standard text, and the rare manual that's also a pleasure to read. His chapters on contrast before color and on evaluating skin tone by scope are the full-strength versions of today's steps 2 and 3.
+</Books>

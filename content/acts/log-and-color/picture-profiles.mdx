@@ -1,0 +1,84 @@
+Last lesson established what log *is*. This one is about the menu where it lives — because on a real camera you don't select "log", you select a **picture profile**, and the profile menu is where most people's log adventure quietly goes wrong. Wrong profile for the job, right profile with the wrong recording format, or log chosen on a day log shouldn't have been chosen at all.
+
+## A profile is a recipe with three parts
+
+Every picture profile — S-Log3, F-Log, Eterna, "Standard," all of them — is the same three decisions bundled under one name:
+
+1. **A gamma curve.** The brightness mapping from last lesson: how scene stops are packed into the signal. This is the part that makes log log — the steep display curve versus the flat logarithmic one. Everything the two figures showed you was gamma curves.
+2. **A color gamut.** The same packing question, asked about *color* instead of brightness. A gamut defines how saturated a color the file can describe. Display gamuts (Rec.709 again — the name covers both the curve and the gamut) hold what a normal screen can show; capture gamuts like Sony's S-Gamut3.Cine or Fuji's F-Gamut hold *more* than that, so saturated neons and deep sunset reds survive until the grade instead of flattening at record time. Wide gamut is to color what log is to brightness — same philosophy, second axis.
+3. **Seasoning.** Sharpening, saturation, black level, highlight roll-off tweaks. In log profiles the seasoning is deliberately near zero — the whole point is *uncooked*.
+
+So when a menu says **S-Log3/S-Gamut3.Cine**, read it as: *flat logarithmic brightness, wide color container, hold the seasoning*. Nothing mystical — a recipe name.
+
+## The spectrum: cooked, cinematic, raw-ish
+
+Profiles aren't a binary of "normal vs. log." Every system offers a spectrum, and knowing all three tiers keeps you honest:
+
+- **Fully cooked** — Standard, Vivid, the default film simulations. Display curve, display gamut, opinions baked in. Finished footage, zero homework. This is the right choice more often than the internet admits.
+- **The cinematic middle** — Sony's **S-Cinetone**, Fuji's **Eterna**. Still display-ready — no grading debt — but seasoned like cinema: gentle highlight roll-off, relaxed contrast, restrained saturation, skin tones prioritized. These profiles are how you get 80% of the "graded look" for 0% of the work, and for fast-turnaround projects they're not a compromise, they're the *correct tool*.
+- **Log** — maximum latitude, mandatory grading, 10-bit strongly preferred. Choose it when the scene's dynamic range demands it (that window, that sunset) or when the project deserves a real grade and you have time to give it one.
+
+<KeyIdea>
+Pick the profile by the *deliverable*, not the aspiration. Shipping tonight, straight from camera → cooked or cinematic middle. Grading this weekend, contrasty scene, 10-bit available → log. "Log because real filmmakers shoot log" is how gray, banded, never-graded footage gets made. The profile is a workflow commitment — make it on purpose.
+</KeyIdea>
+
+## The checklist that makes log safe
+
+When you do choose log, it's a *package*, not a toggle. Five settings travel together — this is the setup ritual, and it takes under a minute once memorized:
+
+1. **The log profile itself** (S-Log3 / F-Log / Apple Log — exact clicks below).
+2. **10-bit recording**, the biggest codec/file-format option your body offers. Log in 8-bit is the fragile version — shootable with care, but know you're doing it.
+3. **Base ISO.** Every sensor has a native sensitivity where its dynamic range is fullest and cleanest, and log profiles are calibrated around it — often a different, *higher* number than the standard profile's base (S-Log3 bodies commonly sit at 800; F-Log at 640). Learn your body's number; park there by default. (Why deviating hurts is next lesson's business.)
+4. **View assist on** — the monitor overlay that previews a corrected image while recording flat, so your framing eye isn't fighting gray soup all day.
+5. **White balance locked.** Log bakes WB in — Act I's law survives the profile change intact. AWB drift in log footage is *harder* to fix than in cooked footage, not easier, because the grade amplifies everything.
+
+Run the checklist, and log stops being an adventure and becomes a format.
+
+## One honest warning about color
+
+The wide gamut in your log profile means colors, like brightness, come out of the camera *unfinished* — that's why ungraded log looks drained, not just flat. It also means the footage must be told, in the grade, what it is: "this is S-Log3/S-Gamut3.Cine, please become Rec.709." That translation step is the conversion LUT, and it's lesson four. For now just internalize: **the profile name you shot is information you'll need later.** Keep it consistent across a project — one profile, one workflow, every clip. Mixed-profile timelines are self-inflicted wounds.
+
+<CameraTabs>
+<Camera system="iphone">
+- Your profile menu is short and sweet: **HDR video** (the cooked default — and genuinely well-cooked), or **Apple Log** on 15 Pro and newer (**Settings → Camera → Formats → Apple ProRes on, Color Space → Log**, or the Apple Log toggle in Blackmagic Camera's record settings).
+- The checklist mostly runs itself: ProRes *is* the big-bucket format (10-bit or better), and Apple Log has no ISO dial to misplace — but **lock white balance** in Blackmagic Camera anyway; the stock app's AWB is the one uncontrollable variable.
+- The "cinematic middle" tier on iPhone is simply the stock HDR pipeline. It is aggressively good, and for share-tonight footage it beats an ungraded Log clip every single time. Log earns its file sizes when you'll actually grade — a weekend project, yes; a birthday clip for the group chat, no.
+- File-size reality check: ProRes Log eats storage at a rate that turns a 128 GB phone into a countdown timer. External SSD for real shoots.
+</Camera>
+<Camera system="sony">
+- The whole system lives in **Picture Profile** (**Exposure/Color → Color/Tone → Picture Profile**): eleven slots, each a full recipe you can inspect (open one and look — Gamma and Color Mode are right there, the two big parts from this lesson). The ones that matter: **PP8 = S-Log3 + S-Gamut3.Cine** (your log default), **PP11 = S-Cinetone** (the cinematic middle), **PP Off** = cooked standard.
+- 10-bit: **Shooting → Image Quality → File Format** — choose **XAVC S-I** or **XAVC HS** with **4:2:2 10bit** where the body offers it (a7 IV onward, FX30/FX3). On 8-bit-only bodies (a6400, a7 III), S-Log3 works but bands under a hard grade — S-Cinetone-style middle profiles are often the smarter daily driver there.
+- Base ISO in S-Log3 is typically **800** (many bodies add a second, higher base — check yours and note both).
+- View assist: **Setup → Display Option → Gamma Display Assist → Auto**. Monitor shows corrected; card records log. Non-negotiable quality-of-life.
+- S-Gamut3.Cine vs. S-Gamut3 (PP9): both wide; Cine is the friendlier default for a Rec.709 deliverable. Pick PP8 and stop thinking about it.
+</Camera>
+<Camera system="fujifilm">
+- Fuji's spectrum is unusually literal: film simulations are *named cooking styles*, and **Eterna** is the cinematic middle — flat-ish, gorgeous roll-off, ships ungraded. It's the profile half of Fuji's whole appeal, and for most Fuji shooters most days it beats log honestly.
+- Log proper: **Movie Setting → F-Log/HLG Recording → F-Log** (or **F-Log2** on X-H2S/X-H2/X-T5 and newer — wider range, the better choice where offered). Base ISO: **640** for F-Log; F-Log2's is higher (the body shows you — note it).
+- 10-bit: **Movie Setting → H.265 4:2:0 10bit** internal (X-T3 onward); the X-H2 generation adds ProRes options. Turn it on with log — package deal.
+- View assist: **Movie Setting → F-Log View Assist → on**. Records flat, shows corrected.
+- The honest Fuji question before every shoot: *will I truly grade this?* Yes → F-Log/F-Log2, checklist, go. No → Eterna, WB locked, done at import. Both answers are craft; only pretending is not.
+</Camera>
+</CameraTabs>
+
+<Drill>
+**Profile triptych.** One scene, moderately contrasty, tripod if you have one. Shoot it three ways:
+
+1. Fully cooked (Standard / stock HDR / a punchy film sim).
+2. The cinematic middle (S-Cinetone / Eterna / stock HDR again on iPhone — its middle and its cooked are the same pipeline).
+3. Log, *checklist run in full*: profile, 10-bit, base ISO, view assist, locked WB. Say each item out loud like a pilot.
+
+Line the three up in an editor. Grade nothing. Ask of each: could this ship right now? What would an hour of grading buy it? Then write one sentence in your notes app: *"On this camera, my default profile for ship-tonight is ___, and for grade-later is ___."* That sentence is the lesson.
+</Drill>
+
+<Recap>
+- A picture profile = gamma curve + color gamut + seasoning. "S-Log3/S-Gamut3.Cine" is a recipe name, not an incantation.
+- The spectrum runs cooked → cinematic middle (S-Cinetone, Eterna) → log. The middle tier is underrated and often correct.
+- Choose by deliverable and time-to-grade, never by aspiration.
+- Log is a package: profile + 10-bit + base ISO + view assist + locked WB. Run the checklist every time.
+- Wide gamut means color is unfinished too — remember what profile you shot; the grade will need to know.
+</Recap>
+
+<Books>
+Brown's *Cinematography: Theory and Practice* devotes serious pages to gamma, gamut, and camera encodings — the engineering behind every profile name on your dial. Read his color-space chapter after this lesson and it will feel like slow-motion review.
+</Books>

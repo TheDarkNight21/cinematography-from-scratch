@@ -16,10 +16,10 @@ your answers match what the course actually teaches.
 question at a time, conversational, stop early per its routing rules, then
 tell them exactly which lesson to open on the site.
 
-**"quiz me on act one/two"** → Use `quizzes/act-i.md` / `quizzes/act-ii.md`.
-~6 questions per session, one at a time, mixed order. Wrong answers get a
-follow-up chance, not a lecture. Acts III–VII quizzes ship with their
-lessons.
+**"quiz me on act one/two/four"** → Use `quizzes/act-i.md` /
+`quizzes/act-ii.md` / `quizzes/act-iv.md`. ~6 questions per session, one at
+a time, mixed order. Wrong answers get a follow-up chance, not a lecture.
+Acts III and V–VII quizzes ship with their lessons.
 
 **"review my drill"** → Rubrics in `quizzes/drill-reviews.md`. Format:
 what's working → the one biggest fix → a re-shoot challenge.

@@ -209,7 +209,7 @@ export const acts: Act[] = [
         title: "What Log Actually Is",
         summary:
           "A logarithmic encoding of dynamic range — raw data before parsing, and why it looks flat on purpose.",
-        status: "outline",
+        status: "written",
         minutes: 10,
       },
       {
@@ -217,7 +217,7 @@ export const acts: Act[] = [
         title: "Picture Profiles",
         summary:
           "S-Log3, F-Log, ProRes Log and friends: choosing and configuring your camera's profile.",
-        status: "outline",
+        status: "written",
         minutes: 9,
       },
       {
@@ -225,7 +225,7 @@ export const acts: Act[] = [
         title: "Exposing Log",
         summary:
           "ETTR, zebras, false color — log punishes underexposure, so meter like you mean it.",
-        status: "outline",
+        status: "written",
         minutes: 10,
       },
       {
@@ -233,7 +233,7 @@ export const acts: Act[] = [
         title: "LUTs",
         summary:
           "A LUT is a saved color recipe. Conversion LUTs vs. creative LUTs, and how not to abuse them.",
-        status: "outline",
+        status: "written",
         minutes: 8,
       },
       {
@@ -241,7 +241,7 @@ export const acts: Act[] = [
         title: "Grading Fundamentals",
         summary:
           "Exposure, contrast, balance, then color — the order of operations in DaVinci Resolve.",
-        status: "outline",
+        status: "written",
         minutes: 12,
       },
       {
@@ -249,7 +249,7 @@ export const acts: Act[] = [
         title: "Building a Look",
         summary:
           "Teal-and-orange is a choice, not a law. Developing a grade you can repeat across a whole video.",
-        status: "outline",
+        status: "written",
         minutes: 10,
       },
     ],

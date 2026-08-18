@@ -1,0 +1,86 @@
+Here is the sentence that saves your first month of log shooting: **log does not make exposure easier — it makes exposure matter more.** The fifteen stops in the file feel like a safety net, and they are one, but only on the highlight side. On the shadow side, log is *less* forgiving than the cooked footage you've been shooting, and the reason is worth understanding before your first important shoot in it, not after.
+
+## Why underexposed log falls apart
+
+Two facts, both already yours, combine badly:
+
+**Fact one — noise lives in the shadows.** From the ISO lesson: noise comes from *not enough light*, and the bottom stops of any exposure are, by definition, where the least light was collected. The shadows are always the grittiest part of the file — that's physics, not a setting.
+
+**Fact two — the grade lifts.** Log footage *must* be graded, and grading log means stretching: blacks pulled down, yes, but midtones and shadows pulled *up and apart* to rebuild contrast. Whatever lives in the bottom stops gets enlarged and inspected.
+
+Underexpose a cooked clip and the noisy shadows get crushed toward black by the display curve — the cooking *hides* the evidence. Underexpose log and there is no crush: the noise is faithfully stored, then the grade stretches it across your midtones like wallpaper. That green-magenta swimming grain in "log looks bad" footage isn't log's fault. It's underexposure, printed large.
+
+Meanwhile the highlight side has those extra stops of headroom the curve figure showed you. Asymmetry again — but *inverted* from the cooked-footage instinct Act I built. There, highlights vanished and shadows survived. In log, highlights have margin and shadows are the fragile end.
+
+<KeyIdea>
+Expose log generously — a touch bright on purpose. Signal you recorded can be pulled down in the grade at zero cost; shadows you starved come up as noise, permanently. ETTR — expose to the right — was a nice instinct in Act I. In log it's the operating manual.
+</KeyIdea>
+
+In practice "generously" means: when in doubt, favor about **a stop brighter** than what the meter calls neutral, so your midtones and shadows ride higher in the file, then bring it down in the grade. Not recklessly — zebras still patrol true clipping — but the fear of bright is the beginner error here.
+
+## Base ISO is a place, not a suggestion
+
+Last lesson's checklist said park at base ISO; here's the why. The log curve is calibrated to hand the sensor's full dynamic range to the file at its native sensitivity. Raise ISO and you're amplifying signal *and* noise before encoding — spending your shadow quality, exactly the resource log shooting is short on. So the discipline:
+
+- **Base ISO by default** (your body's number: commonly 800 for S-Log3, 640 for F-Log — and many bodies have a *second*, higher base that's also clean; know both).
+- **Need less light?** Aperture, ND, shutter — never ISO below base (some bodies allow it; it quietly costs highlight range).
+- **Need more light?** Add light or open up first; raise ISO last, knowing what it spends. The Act I triangle, with a sharpened edge.
+
+## Instruments for a flat image
+
+Here's the practical puzzle: the monitor shows either the flat log image (unjudgeable by eye) or the view-assist preview (better — but it's *one possible grade*, not the file). You learned in Act I to fly instruments instead of eyeballing. Log is where that habit graduates from good practice to the only way to fly. Three instruments, in ascending order of power:
+
+**Zebras, recalibrated.** Your zebra thresholds were set for display-curve values; log values sit elsewhere. On S-Log3, middle gray records at **41%** and a white card around **61%** — so a zebra set to its old "clipping patrol" level of 100 will *never fire usefully*, and skin no longer lives near 70. Two working setups: a high zebra (**94%+**) as the true clip alarm, or a narrow zebra around the **white-card level (~61%)** — point at something white, expose until stripes just appear, and you've metered the scene to the curve's intent. (F-Log's numbers differ — middle gray higher, around 46% — the principle is identical: learn *your* curve's two numbers, gray and white.)
+
+**The waveform.** The histogram's more literate sibling, standard on monitors and in every grading app: brightness plotted *per column of the image*, so you can see that the window is at 95% while the face sits at 50 — which region owns which level, not just the overall distribution. Cameras that offer it in-camera are ahead; everyone meets it for real in the grading lessons. If your body shows only a histogram, it still works — expect a correctly exposed log histogram to huddle center-right, touching neither wall.
+
+**False color.** The full heat map promised back in the histogram lesson: every pixel painted by its level — red for clipping, green for middle gray, blue for crushed. One glance answers "where is everything sitting?" faster than any other instrument. It lives on cinema cameras, external monitors, and the Blackmagic Camera app; if you have it, it's the log-exposure tool.
+
+And the humble champion: a **gray card** (or any consistently white thing — a sheet of printer paper in a pinch). Card in scene, zebra or false color on it, exposure set to put it at the curve's number. Ten seconds, and you've done exactly what a union DIT does with a thousand dollars of scopes.
+
+## The view-assist trap
+
+One habit to install early: **expose with instruments reading the log signal, not by how the assist preview looks.** The view assist is for framing, focus, and morale. It applies one standard conversion, and its shadows can look richer or thinner than what the file actually holds. The zebra percentages and false-color mappings on a good camera read the *recorded* signal — trust them over the pretty preview. Instruments over impressions: same law as Act I, higher stakes.
+
+<CameraTabs>
+<Camera system="iphone">
+- Blackmagic Camera is the whole toolkit here: **false color** (the overlay button in the monitor controls), **zebras** with a settable level, histogram, and manual exposure with a visible EV readout. Shooting Apple Log without it is shooting blind; with it, your iPhone out-instruments most mirrorless bodies.
+- Practical Apple Log recipe: lock ISO as low as the scene allows, set shutter by the 180° habit, then set exposure so false color shows skin in the green-to-pink middle band and nothing you care about in red. Bias bright when unsure — Apple Log's highlight roll-off is graceful; its starved shadows are not.
+- The stock Camera app in Log mode gives you almost no instrumentation — fine for a grab shot (bias bright), wrong for anything planned.
+- No log iPhone? Ride along anyway: Blackmagic Camera's false color works in standard capture too, and the metering reps transfer directly.
+</Camera>
+<Camera system="sony">
+- Numbers to memorize for S-Log3: middle gray **41%**, white card **61%**. Zebra setup: **Exposure/Color → Zebra Display**, set a **Custom level at 94+** as the clip alarm, and know how to flip it to **61 ±2** for the white-card trick. That pair covers ninety percent of situations.
+- **Base ISO 800** in S-Log3 on most current bodies, with a second high base on many (12800 on the a7S III/FX3 family) — the menu shows the bases when Picture Profile is set to PP8. Between the two bases is no-man's-land; on them, clean.
+- **Gamma Display Assist** stays on for framing — but expose by zebras, which read the recorded log values, not the assisted preview.
+- Most α bodies lack false color in-camera; an external monitor adds it, but zebras + the white card genuinely suffice. A gray card in the bag costs less than any accessory that would replace it.
+- Exposure-compensation shortcut: Sony's meter in log aims middle gray at 41% for you, so dialing **+1.3 EV** of exposure compensation (up to +2 in flat light) is the fast "generous" bias when there's no time to card the scene — the same recipe your camera guide has been promising since Act I.
+</Camera>
+<Camera system="fujifilm">
+- F-Log's middle gray sits higher than S-Log3's (around **46%**; F-Log2 differs — check the data sheet Fuji publishes for your body, it's one page). Learn your curve's gray and white-card numbers once and zebras become precise again.
+- **Zebra Setting** in the Movie menu: park the level at **95+** for clip patrol; drop it to the white-card number for the metering trick when precision matters.
+- **Base ISO 640** for F-Log (F-Log2 bodies show their own base — typically higher). The ISO dial makes it temptingly easy to wander; in log, treat the dial as set-and-forget.
+- **F-Log View Assist** for framing, zebras for exposure — the assist is one interpretation, the zebras are the file.
+- Bias-bright works beautifully on Fuji sensors: a stop of generosity in F-Log pulls down in the grade with no complaint, while lifted F-Log shadows show chroma noise early. When in doubt: brighter.
+</Camera>
+</CameraTabs>
+
+<Drill>
+**Find the floor.** This drill turns "log punishes underexposure" from a sentence into a scar — the useful kind. Log camera required (Grade Lab learners: do step 3).
+
+1. One scene, tripod or steady grip, base ISO, WB locked. Shoot five takes: metered exposure, then **−2, −1, +1, +2 stops** (change aperture or shutter, not ISO). Slate each by saying the offset out loud on camera.
+2. Grade all five to match the *same* target — normalize, blacks down, contrast up (rough is fine; you're two lessons from doing this properly). Now pixel-peep the shadows at full screen. Watch −2 crawl with noise, −1 whisper it, and +1 look *cleaner than the metered take* once pulled down. Find the exact offset where your camera breaks. That number is now yours.
+3. Instrument reps: ten scenes, expose each purely by zebra-on-white-card (or false color), never by preview. Include one backlit horror and one night scene. Speed matters less than trust — you're teaching your hands that the numbers fly the plane.
+</Drill>
+
+<Recap>
+- Log inverts Act I's asymmetry: highlights have headroom, shadows are the fragile end. Noise + the grade's stretch = underexposure printed large.
+- Expose generously — ETTR is the operating manual now. Bright pulls down free; starved shadows cost forever.
+- Base ISO is where the log curve's promises hold. Solve light problems with aperture, ND, and shutter first.
+- Meter to the curve's numbers (S-Log3: gray 41, white 61) with zebras, waveform, false color, or a card — not by the view-assist preview.
+- Instruments over impressions. Act I's law, now load-bearing.
+</Recap>
+
+<Books>
+Van Hurkman's *Color Correction Handbook* has a colorist's-eye chapter on what underexposed footage can and cannot give back in the suite — reading it is like getting this lesson from the person who has to fix your files. Brown covers exposure theory for log acquisition in *Cinematography: Theory and Practice*, scopes and all.
+</Books>

@@ -1,0 +1,76 @@
+You've been promised, twice now, that a thing called a LUT would translate your flat footage back into an image. Here's the whole truth about LUTs in one lesson — what they are (almost insultingly simple), the two completely different jobs the word covers, and why the internet's LUT economy runs on blurring that distinction.
+
+## A LUT is a lookup table. That's the entire trick.
+
+**LUT** literally stands for *lookup table*: a file that says "when a pixel comes in with *this* color, send it out as *that* color." Millions of input-output pairs, precomputed. No intelligence, no analysis of your image, no awareness of what's a face and what's a wall. Every pixel is looked up in the table and replaced. Same input, same output, every time, on every clip.
+
+That's not a dismissal — it's the spec. A LUT is a **saved color transformation**: any reproducible recipe of curve-bending and hue-shifting, frozen into a table so it can be applied anywhere instantly. The power isn't in the table; it's in *what transformation someone saved into it*. Which brings us to the distinction this whole lesson hangs on.
+
+## Two jobs, one word
+
+**Conversion LUTs** (also called technical LUTs) do *translation*. The one you need: **your log curve → Rec.709**. Remember that the log file stores scene light on the camera maker's private curve and gamut — S-Log3/S-Gamut3.Cine, F-Log/F-Gamut, Apple Log. The conversion LUT is the maker's own published math for unpacking exactly that encoding onto a standard display: blacks to black, middle gray back to middle gray, wide-gamut color scaled into what your screen speaks. It is *correct* in a way aesthetics never are — there's a right answer, and this is it, from the people who built the curve.
+
+Conversion LUTs are free. Sony, Fujifilm, and Apple each publish theirs for download, and this is the single most important fact in the lesson, because:
+
+**Creative LUTs** do *style*. Somebody built a look — cool shadows, warm skin, faded blacks, "Kodak-ish" — and saved the recipe as a table. This is the kind that gets sold in packs with names like CINEMATIC GOLD VOL. 3. A creative LUT is someone else's grade, frozen. Nothing wrong with that in principle: film stocks were exactly this, a fixed look you shot toward. The problems are practical, and there are two.
+
+## Why the LUT pack disappoints
+
+**Problem one: a creative LUT expects a normalized image.** The look was designed on footage that was already correct — converted to Rec.709, exposed properly, white-balanced. Remember: the table just maps colors blindly. Feed it your raw log clip, or a clip a half-stop dark, or one shot under a warmer WB than the designer's, and every mapping lands somewhere unintended — skin goes ashen, shadows go green, and the pack gets a one-star review it half deserves. The fix is workflow, and it's lesson five's whole subject: **correct first, style after.** A LUT applied to the wrong input isn't a look, it's an accident.
+
+**Problem two: it's someone else's answer.** Slapped identically across your mismatched clips, a creative LUT unifies nothing — it just relocates the mismatch. And the look that made a stranger's Santorini drone reel sing knows nothing about your kitchen's mixed lighting. You'll outgrow LUT-shopping the week you can build the same move yourself with three controls — which is precisely where lessons five and six take you.
+
+<KeyIdea>
+A LUT is a recipe, not a chef. The conversion LUT is the one recipe you genuinely need — the maker's own math for unpacking their log curve, free from their website. Creative LUTs are other people's grades: legitimate as starting points *after* your footage is corrected, hollow as substitutes for knowing what the three sliders underneath actually do.
+</KeyIdea>
+
+## Where LUTs live in your workflow
+
+Three stations, same table:
+
+- **In the camera:** the view assist you've been using *is* a conversion LUT applied to the monitor only. Some bodies let you load custom LUTs for preview — nice for morale, invisible to the file.
+- **In the edit/grade:** the main event. Drop the conversion LUT on a log clip (every editor has a LUT slot; in DaVinci Resolve you'll also meet the **Color Space Transform** tool, which computes the same translation mathematically — same job, more flexible, lesson five). Your fifteen stops arrange themselves into a correct, slightly polite image, ready for grading *underneath* your adjustments.
+- **On export:** advanced use — a finishing look saved as a LUT and applied project-wide. You'll save your *own* look this way in lesson six, which is the moment LUTs stop being products and become your notebook.
+
+One ordering rule to pre-install (lesson five formalizes it): exposure and white-balance corrections belong **before** the conversion LUT in the chain — you're fixing the log image so the translation receives what it expects. Style belongs **after** it. Correct → convert → create.
+
+<CameraTabs>
+<Camera system="iphone">
+- Download Apple's official **Apple Log conversion LUT** (published on Apple's developer site as a `.cube` file — the universal LUT format). That one file makes your Log clips editable anywhere: drop it on the clip in Resolve, Final Cut, Premiere, even CapCut.
+- Final Cut and iMovie on recent versions detect Apple Log and can apply the conversion automatically — convenient, but do it manually once so you've *seen* the translation happen and know it's a step, not magic.
+- **Blackmagic Camera** lets you load `.cube` LUTs as monitor preview (Monitor settings → LUT) — preview the look you're grading toward while the file stays clean log. This is exactly how cinema cameras are used on set.
+- Skip the LUT-pack aisle entirely this month. Apple's conversion LUT plus the three sliders you'll master in the Lab outgrow a $49 pack by Friday.
+</Camera>
+<Camera system="sony">
+- Sony publishes official **S-Log3/S-Gamut3.Cine → Rec.709 conversion LUTs** free (the classic is `s709` -flavored; Sony's support site hosts `.cube` files per curve). Download once, keep with your projects forever.
+- In Resolve, prefer **Color Space Transform** (input: S-Gamut3.Cine/S-Log3 → output: Rec.709/Gamma 2.4) — identical translation, done in math instead of a table, with gentler highlight handling. Knowing both is fluency; using either is correct.
+- Newer bodies (a7 IV onward) can import user LUTs for **monitor preview** while recording S-Log3 — the on-set morale trick, file untouched.
+- Beware double conversion, the classic Sony-beginner bug: view assist look burned into your memory, conversion LUT in the editor, *and* a "Rec709" creative LUT stacked on top = orange soup. One translation per clip. Correct → convert → create.
+</Camera>
+<Camera system="fujifilm">
+- Fujifilm publishes official **F-Log and F-Log2 → Rec.709 conversion LUTs** (`.cube`, free on their site, one per curve — grab the one matching what you shoot). Also published: an F-Log → **Eterna** LUT, which is a lovely object lesson — the company's own creative LUT, built to run *after* correct exposure, converting your log into their most cinematic cooking.
+- **F-Log View Assist** is that conversion LUT running on your monitor — you've been using a LUT since lesson two without the branding.
+- In Resolve: LUT on the clip, or Color Space Transform (F-Log/F-Gamut → Rec.709) — same translation, two tools.
+- Fuji-specific perspective on creative LUTs: you own a camera whose film simulations are better-engineered looks than almost anything sold in a pack. If a project doesn't merit a real grade, shooting Eterna *is* the honest version of "slap a LUT on it" — cooked by the chef, not the table.
+</Camera>
+</CameraTabs>
+
+<Drill>
+**Translate, then abuse the translator.** Editor + your log clips from the last drill (Grade Lab learners: step 3 is yours).
+
+1. Download your maker's conversion LUT. Drop it on a *well-exposed* log clip and toggle it off/on ten times. Watch blacks land, gray return to gray, color arrive. This toggle is the moment this act's first lesson becomes visible: storage, unpacked.
+2. Now abuse it: apply the same LUT to your **−2 stops** take from the exposure drill. The translation is "correct" and the image is still wrong — noisy, murky. The table can't know your clip was starved; correction is *your* job, before the translation. Fix it as best you can with exposure adjustment placed before the LUT, and watch the order of operations matter.
+3. Find any free creative LUT (or Fuji's F-Log→Eterna) and apply it three ways: on raw log (accident), on converted-but-unbalanced footage (near miss), and on a properly corrected clip (finally, the look as designed). One experiment, and you understand the entire LUT economy.
+</Drill>
+
+<Recap>
+- A LUT is a precomputed color lookup — a saved transformation, blind and reproducible. A recipe, not a chef.
+- Conversion LUTs translate your log curve to Rec.709 — the maker's own free, *correct* math. This is the one LUT you need.
+- Creative LUTs are frozen grades: fine as seasoning on corrected footage, garbage-in-garbage-out on anything else.
+- Order is law: correct → convert → create. Fix exposure and WB before the translation; style after it.
+- View assist was a LUT all along. So is the look you'll save of your own in two lessons.
+</Recap>
+
+<Books>
+Van Hurkman's *Color Correction Handbook* treats LUTs the way this course wants you to — a workflow tool inside a correction pipeline, nowhere near the front of the book. The order he teaches in is the order lesson five teaches. That's not coincidence; it's the craft agreeing with itself.
+</Books>

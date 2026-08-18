@@ -1,0 +1,80 @@
+The last lesson ended at step 5 with one word: restraint. This lesson is step 5 itself — the difference between footage that is *correct* and footage that is *yours*. It's also the act's capstone, so it ends the way Act II ended: with a drill that produces something you'd actually show someone.
+
+## A grade is not a look
+
+Get the vocabulary straight first, because the distinction does real work:
+
+- A **grade** (steps 1–4, last lesson) is *per-shot correction toward truth*: right exposure, honest blacks, neutral balance, living color. Grades differ shot to shot because shots differ; the goal is that they *match*.
+- A **look** is *a deliberate, repeatable deviation from neutral, applied across a whole project*: where the blacks sit, which way the shadows lean, how loud color is allowed to be. The look is one decision made once; the grade is what makes every shot able to receive it.
+
+This is why the order matters so much and why the LUT-pack workflow fails: a look applied to uncorrected footage lands differently on every shot, so the project *has* no look — just twelve differently-wrong clips. Correct → match → *then* one look over everything. Consistency is the whole game: audiences read a consistent look as intent, as *a film*, before they can articulate why.
+
+## The anatomy of a look
+
+Nearly every look you've admired decomposes into four decisions. Learn to see them separately and "how did they get that look?" stops being a mystery and becomes a checklist:
+
+**1. Where the blacks live.** True black feels modern, digital, expensive. Blacks lifted a hair — a *faded* floor — feels filmic, nostalgic, soft (film negatives never reached true black; the fade quotes that). This one slider position is half of most "vintage" LUTs you've ever seen. Pick a floor; keep it identical on every shot.
+
+**2. Which way the neutrals lean.** The image's overall temperature bias — a degree of warmth for romance and memory, a cool clean lean for tension and institutions. This is your Act I white-balance knowledge, wielded as style: you're *choosing* a cast on purpose, a few degrees, project-wide.
+
+**3. What happens shadows-versus-highlights.** The signature move of modern grading: push the two ends of the tonal range toward *different* hues — Lift wheel one way, Gain the other. Cool shadows under warm highlights is the famous one. Why teal-and-orange, of all pairs? Because skin lives in the orange family, always — so teal shadows put maximum complementary contrast behind every face in every frame. It's not a fashion, it's *engineering around the one color that's always in your movie*. The failure mode is dose, not concept: at a whisper it's cinema; at karaoke volume it's a 2008 action poster.
+
+**4. How loud color gets to be.** A saturation *ceiling*, chosen per project. Muted reads serious, documentary, art-house; rich reads commercial, sunny, pop. Also in this bucket: texture — a breath of grain can make a digital grade sit together, film-style. Optional, and a whisper again.
+
+<KeyIdea>
+A look is three or four small decisions — black floor, neutral lean, shadow/highlight split, saturation ceiling — made once and enforced everywhere. It is not a bigger, louder grade. If a viewer can name your look in one glance, it's too loud; what they should feel is that every shot belongs to the same film.
+</KeyIdea>
+
+## Building one, in practice
+
+**Start from a reference, not from vibes.** Pick two or three stills from a film or video whose look you love (screenshot them — building a reference folder is a career-long habit; every colorist has one). Ask the four anatomy questions of the reference: where are its blacks? Which way do neutrals lean? What's the shadow/highlight split? How loud is color? You'll be surprised how quickly a "magic" look confesses to being faded-blacks + warm-lean + gentle-teal-shadows + muted-sat.
+
+**Build it on your best shot.** One well-graded clip from your project, anatomy applied in Resolve: blacks trim in Lift, temperature bias, Lift/Gain split, saturation ceiling. Nudge until your frame and the reference frame could belong to the same film. (Put them side by side — Resolve's split-screen or just two windows. Judged from memory, references flatter you; on screen together, they coach you.)
+
+**Then propagate and trim.** Copy the look to every corrected shot in the project — Resolve makes this mechanical (grab a still, apply the grade across the timeline; save it as a **PowerGrade** and it's yours forever, or export it as a `.cube` and your look is now — say it with me — a LUT). Then walk the timeline shot by shot and *trim*: the look lands slightly differently on the night exterior than the kitchen; small per-shot adjustments keep the *feel* identical even where the numbers aren't. That last pass is what separates a look from a filter.
+
+**And keep the loop honest.** The strongest looks are half-shot, half-graded: once you know your project leans warm with soft blacks, you start *lighting and exposing for it* — golden hour instead of noon, practicals instead of overheads. That loop — grade informing shooting — is the door into Act V, because sooner or later every look wants light it wasn't given. Cinematography is one craft; the acts are just the order you learn it in.
+
+<CameraTabs>
+<Camera system="iphone">
+- Full pipeline works here: Apple Log → correct → look → save. In Resolve, save your look as a PowerGrade or export a `.cube`; then load that `.cube` into **Blackmagic Camera as your monitor LUT** and you are now *shooting through your own look* — the on-set workflow of a feature film, on a phone.
+- Grading in Photos instead? You can still enforce a look: write your four anatomy numbers down (e.g., "black point +10, warmth +12, sat −8") and apply the same recipe to every clip. Unsexy, completely effective — consistency is the look.
+- The reference-folder habit costs nothing on a phone: screenshot every frame that stops you mid-scroll into one album. Three months of that album will teach you your own taste — most people never learn theirs.
+- Phone screens flatter saturation; your look will read *louder* on other displays. Set the ceiling a notch lower than looks perfect on-device.
+</Camera>
+<Camera system="sony">
+- The classic Sony arc: your S-Log3 footage, corrected and matched, look built once on the best shot, saved as a **PowerGrade**, applied and trimmed across the timeline. Export the look as a `.cube` and load it into the camera's user-LUT slot (a7 IV onward) — you'll frame every future shot through your own color.
+- Sony bodies' clean, neutral color science is the ideal *blank page* for looks — it imposes little, so your four decisions come through unmuddied. The flip side: ungraded Sony footage has no free personality. Yours is the personality; that's the whole act.
+- Shooting for the look: if your look leans warm with soft blacks, expose a touch more generously still (the fade forgives shadows) and let practicals into frame. If it leans cool and contrasty, protect your blacks religiously at the shoot — crushed-then-faded is mud.
+- S-Cinetone footage can carry a *light* look too — blacks and lean only. Full four-part looks want log's latitude underneath.
+</Camera>
+<Camera system="fujifilm">
+- You own the most instructive look-building toy in the industry: film simulations *are* four-part looks with famous names. Do the anatomy exercise on them — Eterna: lifted-ish blacks, gentle lean, muted ceiling. Classic Chrome: cool-lean, hard-ish blacks, muted. Velvia: loud ceiling, deep floor. Reverse-engineering sims you already love is the fastest possible education in this lesson.
+- The full-control path: F-Log → correct → build your look in Resolve → PowerGrade + `.cube`. Compare your look against the closest film sim on the same footage. When your grade beats the sim *for this project*, you've outgrown the preset — the correct Fuji graduation ceremony.
+- The in-camera path is legitimate craft too: a **custom recipe** (sim + WB Shift + highlight/shadow tone + color) is a look, enforced at capture, zero grading debt. Build one per project rather than one forever — a look is a *project* decision.
+- Either path, the discipline is identical: one look, every clip, trimmed per shot by eye.
+</Camera>
+</CameraTabs>
+
+<Drill>
+**One look, five frames.** The Act IV capstone — and it stands on Act II's shoulders.
+
+1. Choose two or three reference stills. Run the anatomy on them in writing: black floor, neutral lean, shadow/highlight split, saturation ceiling. Four lines in your notes app.
+2. Shoot (or reshoot) a **five-frame coverage set** — wide, medium, close, detail, movement — in log, full exposure discipline: checklist, generous exposure, card-metered. You know all of these words now; a month ago none of them existed.
+3. Grade: correct and match all five (steps 1–4, waveform up), *then* build your look on the best frame and propagate to the rest. Trim each shot. Save the look — PowerGrade or `.cube` — and name it like you'll use it again, because you will.
+4. Export five stills and view them as a strip. The test isn't "is each frame pretty" — it's *do the five read as one film*. Show someone. Then paste your Lab report or describe the set to your tutor with "review my drill" and ask the hard question: where does the look break?
+
+No log camera? Steps 1 and 4 of the anatomy work on any footage — run the drill with your phone's recipe numbers. The eye you're building doesn't care what shot the pixels.
+</Drill>
+
+<Recap>
+- A grade corrects a shot toward truth; a look is one deliberate deviation enforced across a project. Correct → match → look → trim.
+- Anatomy of nearly every look: black floor, neutral lean, shadow/highlight hue split, saturation ceiling. Teal-orange is engineering around skin, and dose is everything.
+- Build from references, on your best shot, then propagate and trim per shot. Save it — your look as a PowerGrade or LUT is your notebook, not a product.
+- Loud looks are filters; consistent looks are films.
+- Looks eventually demand the right light at the shoot — which is Act V's cue.
+</Recap>
+
+<Books>
+Van Hurkman's *Color Correction Handbook* closes with look development and style — the professional depth behind today's anatomy. And John Alton's *Painting with Light* is the 1949 proof that looks were never about software: he built teal-and-orange arguments out of carbon arcs and shadows. You're about to spend a whole act with his subject — light itself. That's Act V, and everything you grade from now on will be made of it.
+</Books>
